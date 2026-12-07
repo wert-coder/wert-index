@@ -1,12 +1,11 @@
 {
-  "generatedAt": "2026-12-07T08:02:53.178Z",
+  "generatedAt": "2026-12-07T08:15:31.883Z",
   "githubUser": "wert-coder",
   "siteName": "Wert Index",
   "siteUrl": "https://index.wert-coder.workers.dev",
   "exclude": [
     "playground",
-    "wert-index",
-    "touchpet"
+    "wert-index"
   ],
   "projects": [
     {
@@ -222,6 +221,51 @@
         "pushedAt": "2026-12-06T17:45:58Z",
         "createdAt": "2026-12-01T04:52:59Z",
         "url": "https://github.com/wert-coder/memorymirror"
+      }
+    },
+    {
+      "repo": "touchpet",
+      "title": "TouchPet",
+      "short": "A tiny pixel cat living on the Touch Bar.",
+      "blurb": "A tiny pixel companion for the MacBook Pro Touch Bar. Four scenes, four cats, and a tree you can shake.",
+      "category": "Experiments",
+      "tags": [
+        "Swift 6",
+        "AppKit",
+        "Touch Bar"
+      ],
+      "status": "Released",
+      "statusTone": "repo",
+      "note": "v0.3.0",
+      "layout": "banner",
+      "order": 6,
+      "year": "2026",
+      "accent": "#ff9f68",
+      "image": "/media/touchpet.jpg",
+      "imageAlt": "TouchPet pixel cats across four Touch Bar scenes",
+      "sourceUrl": "https://github.com/wert-coder/TouchPet",
+      "curated": true,
+      "remote": {
+        "description": "A tiny pixel cat who lives on the MacBook Pro Touch Bar. Four scenes, four companions, and a tree you can shake.",
+        "homepage": "",
+        "language": "Swift",
+        "topics": [
+          "appkit",
+          "macbook-pro",
+          "macos",
+          "menu-bar",
+          "pixel-art",
+          "procedural-art",
+          "swift",
+          "touch-bar",
+          "touchbar",
+          "virtual-pet"
+        ],
+        "stars": 0,
+        "forks": 0,
+        "pushedAt": "2026-12-07T07:53:49Z",
+        "createdAt": "2026-12-06T04:43:25Z",
+        "url": "https://github.com/wert-coder/TouchPet"
       }
     }
   ]

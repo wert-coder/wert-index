@@ -262,7 +262,7 @@ function renderGallery() {
   const featured = projects
     .filter((project) => project.curated && layoutFor(project) !== "list")
     .sort((a, b) => (a.order ?? 999) - (b.order ?? 999))
-    .slice(0, 5);
+    .slice(0, 6);
 
   projectGrid.innerHTML = featured.map(cardMarkup).join("");
 }
