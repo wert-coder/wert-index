@@ -535,18 +535,9 @@ html[data-theme="day"] .theme-toggle__moon {
   border-color: var(--line-strong);
 }
 
-.project--feature {
-  grid-column: span 7;
-}
-
-.project--portrait {
-  grid-column: span 5;
-}
-
-.project--standard {
-  grid-column: span 6;
-}
-
+.project--feature,
+.project--portrait,
+.project--standard,
 .project--banner {
   display: grid;
   grid-column: 1 / -1;
@@ -556,18 +547,9 @@ html[data-theme="day"] .theme-toggle__moon {
 .project__media {
   position: relative;
   overflow: hidden;
+  min-width: 0;
   aspect-ratio: 16 / 10;
   background: var(--surface-2);
-}
-
-.project--portrait .project__media {
-  flex: 1;
-  min-height: 340px;
-  aspect-ratio: auto;
-}
-
-.project--standard .project__media {
-  aspect-ratio: 16 / 9;
 }
 
 .project__media img {
@@ -607,7 +589,7 @@ html[data-theme="day"] .theme-toggle__moon {
   display: flex;
   flex: 1;
   flex-direction: column;
-  padding: 22px clamp(20px, 1.8vw, 26px) 24px;
+  padding: clamp(28px, 3.4vw, 46px);
 }
 
 .project__meta {
@@ -674,18 +656,10 @@ html[data-theme="day"] .theme-toggle__moon {
 .project h3 {
   margin: 14px 0 8px;
   font-family: var(--font-sans);
-  font-size: clamp(1.45rem, 1.9vw, 1.7rem);
+  font-size: clamp(1.9rem, 2.6vw, 2.25rem);
   font-weight: 600;
   letter-spacing: -0.045em;
   line-height: 1.15;
-}
-
-.project--feature h3 {
-  font-size: clamp(1.72rem, 2.3vw, 2.05rem);
-}
-
-.project--banner h3 {
-  font-size: clamp(1.9rem, 2.6vw, 2.25rem);
 }
 
 .project h3 a {
@@ -797,7 +771,6 @@ html[data-theme="day"] .theme-toggle__moon {
 
 .project__media--collage {
   display: flex;
-  min-height: 460px;
   align-items: center;
   justify-content: center;
   gap: 0;
@@ -809,7 +782,7 @@ html[data-theme="day"] .theme-toggle__moon {
 
 .phone {
   position: relative;
-  width: 27%;
+  width: 23%;
   max-width: 204px;
   aspect-ratio: 9 / 19;
   overflow: hidden;
@@ -844,21 +817,16 @@ html[data-theme="day"] .theme-toggle__moon {
   transform: translateY(30px) rotate(7deg);
 }
 
-.project--banner:hover .phone--one {
+.project:hover .phone--one {
   transform: translate(-8px, 23px) rotate(-9deg);
 }
 
-.project--banner:hover .phone--two {
+.project:hover .phone--two {
   transform: translateY(-12px);
 }
 
-.project--banner:hover .phone--three {
+.project:hover .phone--three {
   transform: translate(8px, 23px) rotate(9deg);
-}
-
-.project--banner .project__body {
-  justify-content: center;
-  padding: clamp(28px, 3.4vw, 46px);
 }
 
 /* Index */
@@ -1331,15 +1299,8 @@ html[data-theme="day"] .theme-toggle__moon {
     gap: 28px;
   }
 
-  .project--feature,
-  .project--portrait {
-    grid-column: 1 / -1;
-  }
-
-  .project--portrait .project__media {
-    min-height: 0;
-    flex: none;
-    aspect-ratio: 16 / 9;
+  .phone {
+    width: 21%;
   }
 
   .index-table__head,
@@ -1381,20 +1342,11 @@ html[data-theme="day"] .theme-toggle__moon {
     padding-bottom: 0;
   }
 
-  .project--standard {
-    grid-column: 1 / -1;
-  }
-
+  .project--feature,
+  .project--portrait,
+  .project--standard,
   .project--banner {
     grid-template-columns: 1fr;
-  }
-
-  .project__media--collage {
-    min-height: 400px;
-  }
-
-  .project--banner h3 {
-    font-size: clamp(1.9rem, 4.2vw, 2.3rem);
   }
 
   .about {
@@ -1523,9 +1475,7 @@ html[data-theme="day"] .theme-toggle__moon {
     padding: 19px 18px 21px;
   }
 
-  .project h3,
-  .project--feature h3,
-  .project--banner h3 {
+  .project h3 {
     font-size: clamp(1.45rem, 5.4vw, 1.7rem);
   }
 
@@ -1542,11 +1492,12 @@ html[data-theme="day"] .theme-toggle__moon {
 
   .project__media--collage {
     min-height: 340px;
+    aspect-ratio: auto;
     padding: 26px 18px;
   }
 
   .phone {
-    width: 29%;
+    width: 30%;
     border-radius: 17px;
   }
 
