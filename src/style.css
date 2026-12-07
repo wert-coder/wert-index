@@ -480,6 +480,15 @@ html[data-theme="day"] .theme-toggle__moon {
   border-top: 1px solid var(--line);
 }
 
+.section--index {
+  padding-bottom: 48px;
+}
+
+.section--about {
+  padding-top: 48px;
+  padding-bottom: 40px;
+}
+
 .section-head {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(260px, 360px);
@@ -1094,9 +1103,8 @@ html[data-theme="day"] .theme-toggle__moon {
 
 .about {
   display: grid;
-  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
-  column-gap: clamp(48px, 8vw, 130px);
-  row-gap: clamp(44px, 6vw, 72px);
+  grid-template-columns: 1fr;
+  row-gap: 24px;
 }
 
 .about__head h2 {
@@ -1104,8 +1112,11 @@ html[data-theme="day"] .theme-toggle__moon {
 }
 
 .about__copy {
-  max-width: 560px;
-  padding-top: 4px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(32px, 4vw, 64px);
+  max-width: none;
+  padding-top: 0;
 }
 
 .about__copy p {
@@ -1115,11 +1126,11 @@ html[data-theme="day"] .theme-toggle__moon {
 }
 
 .about__copy p + p {
-  margin-top: 18px;
+  margin-top: 0;
 }
 
 .about__lead {
-  margin-bottom: 24px;
+  margin-bottom: 0;
   color: var(--text) !important;
   font-size: clamp(1.2rem, 1.5vw, 1.35rem) !important;
   letter-spacing: -0.025em;
@@ -1128,10 +1139,10 @@ html[data-theme="day"] .theme-toggle__moon {
 
 .about__facts {
   display: grid;
-  grid-column: 1 / -1;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 28px;
-  padding-top: 24px;
+  grid-template-columns: repeat(4, auto);
+  justify-content: start;
+  gap: 8px clamp(28px, 3.5vw, 48px);
+  padding-top: 18px;
   border-top: 1px solid var(--line);
 }
 
@@ -1174,7 +1185,7 @@ html[data-theme="day"] .theme-toggle__moon {
   align-items: flex-start;
   justify-content: space-between;
   gap: 32px;
-  padding: 42px 0 34px;
+  padding: 26px 0 22px;
   border-top: 1px solid var(--line);
 }
 
@@ -1232,7 +1243,7 @@ html[data-theme="day"] .theme-toggle__moon {
   flex-wrap: wrap;
   align-items: center;
   gap: 8px 22px;
-  padding: 16px 0 24px;
+  padding: 12px 0 18px;
   border-top: 1px solid var(--line);
   color: var(--muted);
   font-size: 11.5px;
@@ -1349,23 +1360,11 @@ html[data-theme="day"] .theme-toggle__moon {
     grid-template-columns: 1fr;
   }
 
-  .about {
-    grid-template-columns: 1fr;
-    row-gap: 32px;
-  }
-
-  .about__head h2 {
-    max-width: none;
-  }
-
   .about__copy {
-    max-width: 620px;
+    grid-template-columns: 1fr;
+    gap: 18px;
+    max-width: 720px;
     padding-top: 0;
-  }
-
-  .about__facts {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    row-gap: 24px;
   }
 }
 
@@ -1456,6 +1455,15 @@ html[data-theme="day"] .theme-toggle__moon {
   .section {
     padding-top: 68px;
     padding-bottom: 68px;
+  }
+
+  .section--index {
+    padding-bottom: 48px;
+  }
+
+  .section--about {
+    padding-top: 48px;
+    padding-bottom: 40px;
   }
 
   .section-head {
@@ -1562,15 +1570,20 @@ html[data-theme="day"] .theme-toggle__moon {
     font-size: 11px;
   }
 
+  .about {
+    row-gap: 26px;
+  }
+
   .about__facts {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     row-gap: 22px;
+    max-width: 420px;
   }
 
   .site-footer__main {
     flex-direction: column;
-    gap: 24px;
-    padding: 34px 0 28px;
+    gap: 22px;
+    padding: 28px 0 22px;
   }
 
   .site-footer__links {
@@ -1579,7 +1592,7 @@ html[data-theme="day"] .theme-toggle__moon {
 
   .site-footer__bottom {
     gap: 6px 16px;
-    padding-bottom: 22px;
+    padding-bottom: 18px;
   }
 
   .site-footer__bottom span:last-child {
