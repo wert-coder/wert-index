@@ -22,7 +22,7 @@
     "wrangler": "^4.171.0"
   },
   "dependencies": {
-    "@fontsource-variable/manrope": "^5.3.2",
-    "@fontsource/instrument-serif": "^5.3.1"
+    "@fontsource-variable/geist": "^5.3.1",
+    "@fontsource-variable/geist-mono": "^5.3.1"
   }
 }
