@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T08:15:31.883Z",
+  "generatedAt": "2026-12-07T12:04:07.416Z",
   "githubUser": "wert-coder",
   "siteName": "Wert Index",
   "siteUrl": "https://index.wert-coder.workers.dev",
@@ -88,7 +88,7 @@
         ],
         "stars": 0,
         "forks": 0,
-        "pushedAt": "2026-12-06T18:44:55Z",
+        "pushedAt": "2026-12-07T09:46:15Z",
         "createdAt": "2026-11-30T04:31:45Z",
         "url": "https://github.com/wert-coder/sodium"
       }
@@ -129,7 +129,7 @@
         ],
         "stars": 0,
         "forks": 0,
-        "pushedAt": "2026-12-06T17:33:32Z",
+        "pushedAt": "2026-12-07T11:56:07Z",
         "createdAt": "2026-12-03T07:36:24Z",
         "url": "https://github.com/wert-coder/matinee"
       }
@@ -178,6 +178,52 @@
       }
     },
     {
+      "repo": "bgcut",
+      "title": "bgcut",
+      "short": "Free background removal, entirely on your device.",
+      "blurb": "A background remover for photos that runs on your device. No upload, account, watermark, or per-image cost.",
+      "category": "Tools",
+      "tags": [
+        "BiRefNet",
+        "WebGPU",
+        "Client-side"
+      ],
+      "status": "Test build",
+      "statusTone": "build",
+      "note": "v0.1.0",
+      "layout": "standard",
+      "order": 5,
+      "year": "2026",
+      "accent": "#c7f464",
+      "image": "/media/bgcut.jpg",
+      "imageAlt": "bgcut landing page with its headline and image dropzone",
+      "liveUrl": "https://bgcut-app.pages.dev",
+      "sourceUrl": "https://github.com/wert-coder/bgcut",
+      "curated": true,
+      "remote": {
+        "description": "Free, private background removal that runs entirely in your browser. MIT, WebGPU/WASM, no uploads.",
+        "homepage": "https://bgcut-app.pages.dev",
+        "language": "TypeScript",
+        "topics": [
+          "background-removal",
+          "birefnet",
+          "browser",
+          "cloudflare-pages",
+          "image-processing",
+          "onnx",
+          "privacy",
+          "transformersjs",
+          "typescript",
+          "webgpu"
+        ],
+        "stars": 0,
+        "forks": 0,
+        "pushedAt": "2026-12-07T11:55:33Z",
+        "createdAt": "2026-12-07T08:15:03Z",
+        "url": "https://github.com/wert-coder/bgcut"
+      }
+    },
+    {
       "repo": "memorymirror",
       "title": "MemoryMirror",
       "short": "A calm, on-device memory companion.",
@@ -192,7 +238,7 @@
       "statusTone": "proto",
       "note": "On-device",
       "layout": "banner",
-      "order": 5,
+      "order": 6,
       "year": "2026",
       "accent": "#9dffd8",
       "image": "/media/memorymirror-mirror.jpg",
@@ -238,7 +284,7 @@
       "statusTone": "repo",
       "note": "v0.3.0",
       "layout": "banner",
-      "order": 6,
+      "order": 7,
       "year": "2026",
       "accent": "#ff9f68",
       "image": "/media/touchpet.jpg",
@@ -263,7 +309,7 @@
         ],
         "stars": 0,
         "forks": 0,
-        "pushedAt": "2026-12-07T07:53:49Z",
+        "pushedAt": "2026-12-07T11:48:24Z",
         "createdAt": "2026-12-06T04:43:25Z",
         "url": "https://github.com/wert-coder/TouchPet"
       }
