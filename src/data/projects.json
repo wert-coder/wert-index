@@ -1,11 +1,12 @@
 {
-  "generatedAt": "2026-12-07T07:29:14.790Z",
+  "generatedAt": "2026-12-07T08:02:53.178Z",
   "githubUser": "wert-coder",
   "siteName": "Wert Index",
-  "siteUrl": "https://wert-index.wert-coder.workers.dev",
+  "siteUrl": "https://index.wert-coder.workers.dev",
   "exclude": [
     "playground",
-    "wert-index"
+    "wert-index",
+    "touchpet"
   ],
   "projects": [
     {

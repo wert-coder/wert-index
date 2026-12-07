@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://wert-index.wert-coder.workers.dev/sitemap.xml
+Sitemap: https://index.wert-coder.workers.dev/sitemap.xml

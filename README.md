@@ -5,7 +5,7 @@
 A small static index of the projects I make in my own time. Project details come from
 GitHub, so the page stays current without a redeploy.
 
-**Live:** [wert-index.wert-coder.workers.dev](https://wert-index.wert-coder.workers.dev)
+**Live:** [index.wert-coder.workers.dev](https://index.wert-coder.workers.dev)
 
 ![Wert Index](public/media/og.jpg)
 
@@ -67,8 +67,8 @@ npm run deploy
 ```
 
 `npm run deploy` builds `dist/` and publishes it with Wrangler as the Cloudflare
-static-assets project `wert-index`. Cloudflare Pages is now part of Workers, so the
-project lives at `wert-index.wert-coder.workers.dev`.
+static-assets project `index`. Cloudflare Pages is now part of Workers, so the
+project lives at `index.wert-coder.workers.dev`.
 
 To keep the GitHub fallback current without touching the live site, the
 [`Sync public projects`](.github/workflows/sync.yml) workflow runs daily and commits
