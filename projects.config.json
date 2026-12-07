@@ -97,6 +97,25 @@
       ],
       "liveUrl": "https://memorymirror-app.pages.dev",
       "sourceUrl": "https://github.com/wert-coder/memorymirror"
+    },
+    {
+      "repo": "small-hours",
+      "title": "Small Hours",
+      "blurb": "This very shelf: a static, MIT-licensed index of public projects. No analytics, no cookies, no résumé.",
+      "category": "Experiments",
+      "tags": ["Vanilla JS", "Vite", "MIT"],
+      "status": "Live",
+      "statusTone": "live",
+      "note": "This site",
+      "layout": "list",
+      "self": true,
+      "order": 99,
+      "year": "2026",
+      "accent": "#d7ff64",
+      "image": null,
+      "imageAlt": "",
+      "liveUrl": "https://small-hours-site.wert-coder.workers.dev",
+      "sourceUrl": "https://github.com/wert-coder/small-hours"
     }
   ]
 }

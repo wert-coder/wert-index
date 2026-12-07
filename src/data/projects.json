@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T05:00:57.139Z",
+  "generatedAt": "2026-12-07T05:04:51.921Z",
   "githubUser": "wert-coder",
   "siteName": "Small Hours",
   "siteUrl": "https://small-hours-site.wert-coder.workers.dev",
@@ -219,26 +219,27 @@
     },
     {
       "repo": "small-hours",
-      "title": "small-hours",
-      "blurb": "A working shelf of games, tools and experiments. Public GitHub projects, no résumé.",
+      "title": "Small Hours",
+      "blurb": "This very shelf: a static, MIT-licensed index of public projects. No analytics, no cookies, no résumé.",
       "category": "Experiments",
       "tags": [
-        "Cloudflare Workers",
-        "Github Api",
-        "Portfolio"
+        "Vanilla JS",
+        "Vite",
+        "MIT"
       ],
-      "status": "Public repo",
-      "statusTone": "repo",
-      "note": "CSS",
+      "status": "Live",
+      "statusTone": "live",
+      "note": "This site",
       "layout": "list",
-      "order": 100,
+      "self": true,
+      "order": 99,
       "year": "2026",
-      "accent": "#ffb45c",
+      "accent": "#d7ff64",
       "image": null,
       "imageAlt": "",
       "liveUrl": "https://small-hours-site.wert-coder.workers.dev",
       "sourceUrl": "https://github.com/wert-coder/small-hours",
-      "curated": false,
+      "curated": true,
       "remote": {
         "description": "A working shelf of games, tools and experiments. Public GitHub projects, no résumé.",
         "homepage": "https://small-hours-site.wert-coder.workers.dev",
@@ -253,7 +254,7 @@
         ],
         "stars": 0,
         "forks": 0,
-        "pushedAt": "2026-12-07T04:59:39Z",
+        "pushedAt": "2026-12-07T05:00:58Z",
         "createdAt": "2026-12-07T04:59:32Z",
         "url": "https://github.com/wert-coder/small-hours"
       }

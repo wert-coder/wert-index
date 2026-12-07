@@ -12,7 +12,7 @@ with no bio, headshot, employment history or contact database.
 
 ## What it does
 
-- Shows a curated, featured shelf plus a complete filterable index.
+- Shows a curated, featured shelf plus a filterable index of public projects.
 - Pulls public repository metadata from the GitHub REST API at runtime, so newly pushed
   public projects appear without a redeploy.
 - Keeps a checked-in fallback snapshot in `src/data/projects.json` for when GitHub is

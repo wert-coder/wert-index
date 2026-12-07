@@ -989,12 +989,6 @@ html[data-theme="day"] .theme-toggle__moon {
   color: var(--text);
 }
 
-.project__link--primary::after {
-  content: "";
-  display: block;
-  position: absolute;
-}
-
 .project__link svg {
   width: 10px;
   height: 10px;

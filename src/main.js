@@ -157,6 +157,7 @@ function formatDate(value) {
 
 function latestPush() {
   const timestamps = projects
+    .filter((project) => !project.self)
     .map((project) => project.remote?.pushedAt)
     .filter(Boolean)
     .map((value) => new Date(value).getTime())
