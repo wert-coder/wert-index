@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T04:58:48.029Z",
+  "generatedAt": "2026-12-07T05:00:57.139Z",
   "githubUser": "wert-coder",
   "siteName": "Small Hours",
   "siteUrl": "https://small-hours-site.wert-coder.workers.dev",
@@ -215,6 +215,47 @@
         "pushedAt": "2026-12-06T17:45:58Z",
         "createdAt": "2026-12-01T04:52:59Z",
         "url": "https://github.com/wert-coder/memorymirror"
+      }
+    },
+    {
+      "repo": "small-hours",
+      "title": "small-hours",
+      "blurb": "A working shelf of games, tools and experiments. Public GitHub projects, no résumé.",
+      "category": "Experiments",
+      "tags": [
+        "Cloudflare Workers",
+        "Github Api",
+        "Portfolio"
+      ],
+      "status": "Public repo",
+      "statusTone": "repo",
+      "note": "CSS",
+      "layout": "list",
+      "order": 100,
+      "year": "2026",
+      "accent": "#ffb45c",
+      "image": null,
+      "imageAlt": "",
+      "liveUrl": "https://small-hours-site.wert-coder.workers.dev",
+      "sourceUrl": "https://github.com/wert-coder/small-hours",
+      "curated": false,
+      "remote": {
+        "description": "A working shelf of games, tools and experiments. Public GitHub projects, no résumé.",
+        "homepage": "https://small-hours-site.wert-coder.workers.dev",
+        "language": "CSS",
+        "topics": [
+          "cloudflare-workers",
+          "github-api",
+          "portfolio",
+          "project-index",
+          "vanilla-js",
+          "vite"
+        ],
+        "stars": 0,
+        "forks": 0,
+        "pushedAt": "2026-12-07T04:59:39Z",
+        "createdAt": "2026-12-07T04:59:32Z",
+        "url": "https://github.com/wert-coder/small-hours"
       }
     }
   ]
