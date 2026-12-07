@@ -1,16 +1,18 @@
 {
-  "generatedAt": "2026-12-07T05:04:51.921Z",
+  "generatedAt": "2026-12-07T07:29:14.790Z",
   "githubUser": "wert-coder",
-  "siteName": "Small Hours",
-  "siteUrl": "https://small-hours-site.wert-coder.workers.dev",
+  "siteName": "Wert Index",
+  "siteUrl": "https://wert-index.wert-coder.workers.dev",
   "exclude": [
-    "playground"
+    "playground",
+    "wert-index"
   ],
   "projects": [
     {
       "repo": "globehunt",
       "title": "GlobeHunt",
-      "blurb": "A local-first geography game on a real 3D globe. Spin the world, follow the heat, find the country. No accounts, no tracking, and it works offline.",
+      "short": "A daily geography game on a real 3D globe.",
+      "blurb": "A local-first geography game on a real 3D globe. Follow the heat, name the country, and keep playing offline.",
       "category": "Games",
       "tags": [
         "Vanilla JS",
@@ -53,7 +55,8 @@
     {
       "repo": "sodium",
       "title": "Sodium",
-      "blurb": "A moody open-world crime sandbox in Nightfall City. A district-scale city with driving, gunplay, a wanted system, and jobs that pay.",
+      "short": "An open-world crime sandbox in Nightfall City.",
+      "blurb": "A moody open-world crime sandbox with driving, gunplay, a wanted system, and jobs that pay.",
       "category": "Games",
       "tags": [
         "Godot 4",
@@ -93,7 +96,8 @@
     {
       "repo": "matinee",
       "title": "Matinee",
-      "blurb": "Film discovery that learns from one loved movie. Real recommendations with plain-language reasons and where to stream them.",
+      "short": "Film recommendations that explain themselves.",
+      "blurb": "Film discovery that starts with one movie you love, then explains every recommendation in plain language, with somewhere to stream it.",
       "category": "Tools",
       "tags": [
         "Recommender",
@@ -133,7 +137,8 @@
     {
       "repo": "transmute",
       "title": "Transmute",
-      "blurb": "A private file converter that never uploads your files. PDFs to images, plus documents, data, audio and video, all in the browser.",
+      "short": "Private file conversion that never uploads.",
+      "blurb": "A file converter that runs entirely in your browser. PDFs to images, plus documents, data, audio, and video, without an upload.",
       "category": "Tools",
       "tags": [
         "React",
@@ -175,7 +180,8 @@
     {
       "repo": "memorymirror",
       "title": "MemoryMirror",
-      "blurb": "A calm, privacy-first memory companion. Familiar faces, conversation notes, and the little details that matter, kept on device.",
+      "short": "A calm, on-device memory companion.",
+      "blurb": "A privacy-first memory companion for familiar faces, conversation notes, and the details that matter, all kept on device.",
       "category": "Experiments",
       "tags": [
         "On-device ML",
@@ -184,7 +190,7 @@
       ],
       "status": "Prototype",
       "statusTone": "proto",
-      "note": "Phone prototype",
+      "note": "On-device",
       "layout": "banner",
       "order": 5,
       "year": "2026",
@@ -215,48 +221,6 @@
         "pushedAt": "2026-12-06T17:45:58Z",
         "createdAt": "2026-12-01T04:52:59Z",
         "url": "https://github.com/wert-coder/memorymirror"
-      }
-    },
-    {
-      "repo": "small-hours",
-      "title": "Small Hours",
-      "blurb": "This very shelf: a static, MIT-licensed index of public projects. No analytics, no cookies, no résumé.",
-      "category": "Experiments",
-      "tags": [
-        "Vanilla JS",
-        "Vite",
-        "MIT"
-      ],
-      "status": "Live",
-      "statusTone": "live",
-      "note": "This site",
-      "layout": "list",
-      "self": true,
-      "order": 99,
-      "year": "2026",
-      "accent": "#d7ff64",
-      "image": null,
-      "imageAlt": "",
-      "liveUrl": "https://small-hours-site.wert-coder.workers.dev",
-      "sourceUrl": "https://github.com/wert-coder/small-hours",
-      "curated": true,
-      "remote": {
-        "description": "A working shelf of games, tools and experiments. Public GitHub projects, no résumé.",
-        "homepage": "https://small-hours-site.wert-coder.workers.dev",
-        "language": "CSS",
-        "topics": [
-          "cloudflare-workers",
-          "github-api",
-          "portfolio",
-          "project-index",
-          "vanilla-js",
-          "vite"
-        ],
-        "stars": 0,
-        "forks": 0,
-        "pushedAt": "2026-12-07T05:00:58Z",
-        "createdAt": "2026-12-07T04:59:32Z",
-        "url": "https://github.com/wert-coder/small-hours"
       }
     }
   ]

@@ -1,27 +1,22 @@
 import "@fontsource-variable/manrope/wght.css";
 import "@fontsource/instrument-serif/latin-400.css";
 import "@fontsource/instrument-serif/latin-400-italic.css";
-import "@fontsource/ibm-plex-mono/latin-400.css";
-import "@fontsource/ibm-plex-mono/latin-500.css";
 import "./style.css";
 
-import shelf from "./data/projects.json";
+import snapshot from "./data/projects.json";
 
 const root = document.documentElement;
-const body = document.body;
-const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
 
 const hiddenRepos = new Set(
-  (shelf.exclude ?? []).map((repo) => String(repo).toLowerCase()),
+  (snapshot.exclude ?? []).map((repo) => String(repo).toLowerCase()),
 );
 
-const accentPalette = ["#d7ff64", "#ffb45c", "#8ba6ff", "#9dffd8", "#ff8ea2", "#e2b8ff"];
+const accentPalette = ["#f2b45f", "#57c7d4", "#8ba6ff", "#9dffd8", "#ff8ea2", "#e2b8ff"];
 const knownTones = new Set(["live", "build", "proto", "repo"]);
 const knownLayouts = new Set(["feature", "portrait", "standard", "banner", "list"]);
 const categories = ["Games", "Tools", "Experiments"];
 
-let projects = (shelf.projects ?? [])
+let projects = (snapshot.projects ?? [])
   .filter((project) => !hiddenRepos.has(String(project.repo).toLowerCase()))
   .map((project) => ({
     ...project,
@@ -31,7 +26,7 @@ let projects = (shelf.projects ?? [])
   .sort((a, b) => (a.order ?? 999) - (b.order ?? 999));
 
 let activeCategory = "All";
-let lastSync = shelf.generatedAt;
+let lastSync = snapshot.generatedAt;
 let liveRefreshComplete = false;
 
 const projectGrid = document.querySelector("[data-project-grid]");
@@ -39,12 +34,11 @@ const filtersEl = document.querySelector("[data-filters]");
 const indexRowsEl = document.querySelector("[data-index-rows]");
 const indexCountEl = document.querySelector("[data-index-count]");
 const syncNoteEl = document.querySelector("[data-sync-note]");
-const hoverPreview = document.querySelector("[data-hover-preview]");
-const hoverImage = document.querySelector("[data-hover-image]");
+const syncFootnoteEl = document.querySelector("[data-sync]");
 const header = document.querySelector("[data-header]");
 const themeToggle = document.querySelector("[data-theme-toggle]");
-const themeLabel = document.querySelector("[data-theme-label]");
 const metaThemeColor = document.querySelector('meta[name="theme-color"]');
+const navLinks = [...document.querySelectorAll("[data-nav]")];
 
 const escapeHtml = (value) =>
   String(value ?? "").replace(
@@ -73,7 +67,7 @@ function safeUrl(value) {
 }
 
 function safeAccent(value) {
-  return /^#[0-9a-f]{3,8}$/i.test(String(value ?? "")) ? value : "#d7ff64";
+  return /^#[0-9a-f]{3,8}$/i.test(String(value ?? "")) ? value : "var(--accent)";
 }
 
 function toneFor(project) {
@@ -97,30 +91,23 @@ function arrowIcon() {
   return `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 }
 
-function padNumber(value) {
-  return String(value).padStart(2, "0");
+function initialsFor(title) {
+  const words = String(title).trim().split(/\s+/);
+  if (words.length === 1) return words[0].slice(0, 2).toUpperCase();
+  return words
+    .slice(0, 2)
+    .map((word) => word[0])
+    .join("")
+    .toUpperCase();
 }
 
-function formatRelative(value) {
-  if (!value) return "—";
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return "—";
+function shorten(text, limit = 92) {
+  const clean = String(text ?? "").replace(/\s+/g, " ").trim();
+  if (clean.length <= limit) return clean;
 
-  const seconds = Math.round((date.getTime() - Date.now()) / 1000);
-  const absolute = Math.abs(seconds);
-
-  if (absolute < 45) return "just now";
-
-  const relative = new Intl.RelativeTimeFormat("en", { numeric: "auto" });
-  if (absolute < 3600) return relative.format(Math.round(seconds / 60), "minute");
-  if (absolute < 86400) return relative.format(Math.round(seconds / 3600), "hour");
-  if (absolute < 604800) return relative.format(Math.round(seconds / 86400), "day");
-  if (absolute < 2592000) return relative.format(Math.round(seconds / 604800), "week");
-
-  return new Intl.DateTimeFormat("en", {
-    month: "short",
-    year: "numeric",
-  }).format(date);
+  const cut = clean.slice(0, limit);
+  const lastSpace = cut.lastIndexOf(" ");
+  return `${cut.slice(0, lastSpace > 40 ? lastSpace : limit).replace(/[,.;:!?-]+$/, "")}…`;
 }
 
 function formatCompact(value) {
@@ -157,39 +144,34 @@ function formatDate(value) {
 
 function latestPush() {
   const timestamps = projects
-    .filter((project) => !project.self)
     .map((project) => project.remote?.pushedAt)
     .filter(Boolean)
     .map((value) => new Date(value).getTime())
     .filter((value) => Number.isFinite(value));
 
-  return timestamps.length > 0 ? new Date(Math.max(...timestamps)).toISOString() : lastSync;
+  return timestamps.length > 0
+    ? new Date(Math.max(...timestamps)).toISOString()
+    : lastSync;
 }
 
 function updateStats() {
-  const publicCount = projects.length;
-  const liveCount = projects.filter((project) => safeUrl(project.liveUrl)).length;
-
   const countEl = document.querySelector("[data-stat-projects]");
   const liveEl = document.querySelector("[data-stat-live]");
   const updatedEl = document.querySelector("[data-stat-updated]");
 
-  if (countEl) countEl.textContent = padNumber(publicCount);
-  if (liveEl) liveEl.textContent = padNumber(liveCount);
+  const liveCount = projects.filter((project) => toneFor(project) === "live").length;
+
+  if (countEl) countEl.textContent = String(projects.length);
+  if (liveEl) liveEl.textContent = String(liveCount);
   if (updatedEl) updatedEl.textContent = formatCompact(latestPush());
 }
 
-function mediaMarkup(project, index, url) {
+function mediaMarkup(project, index) {
   const layout = layoutFor(project);
-  const accent = safeAccent(project.accent);
   const isBanner = layout === "banner";
   const gallery = project.gallery.filter((image) => safeUrl(image));
   const firstImage = safeUrl(project.image) || safeUrl(gallery[0]);
   const title = escapeHtml(project.title);
-  const tag = url ? "a" : "div";
-  const attrs = url
-    ? `${externalAttrs(url)} aria-label="Open ${title}${project.liveUrl ? " live site" : " source"}"`
-    : "";
 
   let inner = "";
 
@@ -205,23 +187,18 @@ function mediaMarkup(project, index, url) {
   } else if (firstImage) {
     inner = `<img src="${escapeHtml(firstImage)}" alt="${escapeHtml(project.imageAlt || `${project.title} preview`)}" ${index === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" />`;
   } else {
+    const accent = safeAccent(project.accent);
     inner = `
       <div class="project__fallback" style="--fallback-accent: ${escapeHtml(accent)}" aria-hidden="true">
-        <span>${escapeHtml(project.title.slice(0, 2).toUpperCase())}</span>
+        <span>${escapeHtml(initialsFor(title))}</span>
       </div>
     `;
   }
 
   return `
-    <${tag} class="project__media${isBanner && gallery.length >= 2 ? " project__media--collage" : ""}" ${attrs}>
+    <div class="project__media${isBanner && gallery.length >= 2 ? " project__media--collage" : ""}">
       ${inner}
-      <span class="project__number">${padNumber(index + 1)}</span>
-      <span class="project__media-kind">${escapeHtml(project.category)}</span>
-      <span class="project__open">
-        ${project.liveUrl ? "Visit live" : "View source"}
-        ${arrowIcon()}
-      </span>
-    </${tag}>
+    </div>
   `;
 }
 
@@ -229,27 +206,22 @@ function projectLinks(project) {
   const live = safeUrl(project.liveUrl);
   const source = safeUrl(project.sourceUrl);
 
-  if (!live && !source) return "";
+  if (!source) return "";
 
   return `
     <div class="project__links">
       ${
         live
-          ? `<a class="project__link project__link--primary" ${externalAttrs(live)} aria-label="Open ${escapeHtml(project.title)} live site"><span>Live</span>${arrowIcon()}</a>`
+          ? `<a class="project__link" ${externalAttrs(live)} aria-label="Open ${escapeHtml(project.title)} live site"><span>Live</span>${arrowIcon()}</a>`
           : ""
       }
-      ${
-        source
-          ? `<a class="project__link" ${externalAttrs(source)} aria-label="Open ${escapeHtml(project.title)} source on GitHub"><span>Source</span>${arrowIcon()}</a>`
-          : ""
-      }
+      <a class="project__link project__link--source" ${externalAttrs(source)} aria-label="Open ${escapeHtml(project.title)} source on GitHub"><span>Source</span>${arrowIcon()}</a>
     </div>
   `;
 }
 
 function cardMarkup(project, index) {
   const layout = layoutFor(project);
-  const accent = safeAccent(project.accent);
   const url = projectUrl(project);
   const tone = toneFor(project);
   const title = escapeHtml(project.title);
@@ -259,26 +231,25 @@ function cardMarkup(project, index) {
     .map((tag) => `<li>${escapeHtml(tag)}</li>`)
     .join("");
 
+  const heading = url
+    ? `<h3><a class="project__card-link" ${externalAttrs(url)} aria-label="Open ${title} ${project.liveUrl ? "live site" : "source on GitHub"}">${title}</a></h3>`
+    : `<h3>${title}</h3>`;
+
   return `
-    <article
-      class="project project--${layout}"
-      data-reveal
-      style="--card-accent: ${escapeHtml(accent)}; --reveal-delay: ${index * 65}ms"
-    >
-      ${mediaMarkup(project, index, url)}
+    <article class="project project--${layout}">
+      ${mediaMarkup(project, index)}
       <div class="project__body">
         <div class="project__meta">
           <span class="project__category">${category}</span>
-          <span class="project__meta-sep" aria-hidden="true"></span>
           <span class="project__status status--${tone}">${escapeHtml(project.status)}</span>
           ${project.note ? `<span class="project__note">${escapeHtml(project.note)}</span>` : ""}
         </div>
 
-        <h3><a ${url ? externalAttrs(url) : ""} aria-label="Open ${title}">${title}</a></h3>
+        ${heading}
         <p class="project__blurb">${escapeHtml(project.blurb)}</p>
 
         <div class="project__footer">
-          <ul class="tag-list" aria-label="Project technologies">${tags}</ul>
+          <ul class="tag-list" aria-label="Technologies">${tags}</ul>
           ${projectLinks(project)}
         </div>
       </div>
@@ -295,69 +266,76 @@ function renderGallery() {
     .slice(0, 5);
 
   projectGrid.innerHTML = featured.map(cardMarkup).join("");
-  observeReveals(projectGrid);
-}
-
-function categoryCounts() {
-  const counts = new Map([["All", projects.length]]);
-  for (const category of categories) {
-    counts.set(category, 0);
-  }
-
-  for (const project of projects) {
-    const category = categories.includes(project.category) ? project.category : "Experiments";
-    counts.set(category, (counts.get(category) ?? 0) + 1);
-  }
-
-  return counts;
 }
 
 function renderFilters() {
   if (!filtersEl) return;
-  const counts = categoryCounts();
 
   filtersEl.innerHTML = ["All", ...categories]
-    .map((category) => {
-      const count = counts.get(category) ?? 0;
-      return `
+    .map(
+      (category) => `
         <button
           class="filter${activeCategory === category ? " is-active" : ""}"
           type="button"
           data-filter="${escapeHtml(category)}"
           aria-pressed="${activeCategory === category}"
+          aria-controls="project-index"
         >
           ${escapeHtml(category)}
-          <span class="filter__count">${padNumber(count)}</span>
         </button>
-      `;
-    })
+      `,
+    )
     .join("");
 }
 
-function indexRowMarkup(project, index) {
+function syncFilterState() {
+  if (!filtersEl) return;
+
+  for (const button of filtersEl.querySelectorAll("button[data-filter]")) {
+    const active = button.dataset.filter === activeCategory;
+    button.classList.toggle("is-active", active);
+    button.setAttribute("aria-pressed", String(active));
+  }
+}
+
+function indexThumbMarkup(project) {
+  const preview = safeUrl(project.image) || safeUrl(project.gallery?.[0]);
+
+  if (preview) {
+    return `<span class="index-row__thumb"><img src="${escapeHtml(preview)}" alt="" loading="lazy" decoding="async" /></span>`;
+  }
+
+  return `
+    <span class="index-row__thumb index-row__thumb--fallback" style="--thumb-accent: ${escapeHtml(safeAccent(project.accent))}" aria-hidden="true">
+      ${escapeHtml(initialsFor(project.title))}
+    </span>
+  `;
+}
+
+function indexRowMarkup(project) {
   const url = projectUrl(project);
   const tone = toneFor(project);
-  const accent = safeAccent(project.accent);
-  const preview = safeUrl(project.image) || safeUrl(project.gallery?.[0]);
   const category = categories.includes(project.category) ? project.category : "Experiments";
-  const updated = formatRelative(project.remote?.pushedAt || project.remote?.createdAt);
+  const updated = formatCompact(project.remote?.pushedAt || project.remote?.createdAt);
   const title = escapeHtml(project.title);
-  const blurb = escapeHtml(project.blurb);
-  const linkLabel = project.liveUrl ? "live site" : "source";
+  const summary = escapeHtml(project.short || shorten(project.blurb, 88));
+  const linkLabel = project.liveUrl ? "live site" : "source on GitHub";
+  const label = `${title}, ${category}, ${project.status}, updated ${updated}, opens ${linkLabel}`;
 
   return `
     <a
       class="index-row"
       ${externalAttrs(url)}
       data-category="${escapeHtml(category)}"
-      ${preview ? `data-preview="${escapeHtml(preview)}"` : ""}
-      style="--row-accent: ${escapeHtml(accent)}"
-      aria-label="${title} — open ${linkLabel}"
+      aria-label="${escapeHtml(label)}"
     >
-      <span class="index-row__num">${padNumber(index + 1)}</span>
       <span class="index-row__project">
-        <span class="index-row__title">${title}</span>
-        <span class="index-row__blurb">${blurb}</span>
+        ${indexThumbMarkup(project)}
+        <span class="index-row__text">
+          <span class="index-row__title">${title}</span>
+          <span class="index-row__blurb">${summary}</span>
+          <span class="index-row__mobile-meta">${escapeHtml(category)} · ${escapeHtml(updated)}</span>
+        </span>
       </span>
       <span class="index-row__kind">${escapeHtml(category)}</span>
       <span class="index-row__status status--${tone}">${escapeHtml(project.status)}</span>
@@ -370,7 +348,15 @@ function indexRowMarkup(project, index) {
 function renderIndex() {
   if (!indexRowsEl) return;
 
-  const sorted = [...projects].sort((a, b) => (a.order ?? 999) - (b.order ?? 999));
+  const timeFor = (project) => {
+    const stamp = Date.parse(project.remote?.pushedAt || project.remote?.createdAt || "");
+    return Number.isFinite(stamp) ? stamp : 0;
+  };
+
+  const sorted = [...projects].sort(
+    (a, b) => timeFor(b) - timeFor(a) || (a.order ?? 999) - (b.order ?? 999),
+  );
+
   indexRowsEl.innerHTML = sorted.map(indexRowMarkup).join("");
   applyFilter();
 }
@@ -388,9 +374,11 @@ function applyFilter() {
   }
 
   if (indexCountEl) {
-    indexCountEl.textContent = `${padNumber(visible)} ${visible === 1 ? "project" : "projects"} · ${
-      activeCategory === "All" ? "everything" : activeCategory.toLowerCase()
-    }`;
+    const noun = visible === 1 ? "project" : "projects";
+    indexCountEl.textContent =
+      activeCategory === "All"
+        ? `${visible} ${noun}`
+        : `${visible} ${noun} in ${activeCategory}`;
   }
 
   let empty = indexRowsEl.querySelector(".index-empty");
@@ -398,7 +386,7 @@ function applyFilter() {
     if (!empty) {
       empty = document.createElement("p");
       empty.className = "index-empty";
-      empty.textContent = "This drawer is empty for now. Check back after the next build.";
+      empty.textContent = "No projects in this category yet.";
       indexRowsEl.append(empty);
     }
   } else if (empty) {
@@ -411,17 +399,19 @@ function setSyncNote(text) {
 }
 
 function renderSyncNote(state = "static") {
+  if (syncFootnoteEl) syncFootnoteEl.dataset.syncState = state;
+
   if (state === "live") {
-    setSyncNote("Live from GitHub · public repositories only");
+    setSyncNote("Live from GitHub. Public repositories only.");
     return;
   }
 
   if (state === "offline") {
-    setSyncNote(`Showing the saved shelf from ${formatDate(lastSync)} · GitHub was unavailable`);
+    setSyncNote(`GitHub is unavailable right now. Showing the saved copy from ${formatDate(lastSync)}.`);
     return;
   }
 
-  setSyncNote(`Shelf snapshot from ${formatDate(lastSync)} · checking GitHub…`);
+  setSyncNote(`Saved copy from ${formatDate(lastSync)}. Checking GitHub…`);
 }
 
 function remoteFor(repo) {
@@ -469,13 +459,15 @@ function humaniseTopic(topic) {
 function autoProject(repo, index) {
   const topics = (repo.topics ?? []).slice(0, 3).map(humaniseTopic);
   const year = repo.created_at ? String(new Date(repo.created_at).getUTCFullYear()) : "";
+  const blurb =
+    repo.description ||
+    "A public project from the index. The README has the details.";
 
   return {
     repo: repo.name,
     title: repo.name,
-    blurb:
-      repo.description ||
-      "A public experiment from the Small Hours shelf. The README has the details.",
+    short: shorten(blurb),
+    blurb,
     category: inferCategory(repo),
     tags: topics.length > 0 ? topics : repo.language ? [repo.language] : ["Repository"],
     status: "Public repo",
@@ -500,7 +492,7 @@ async function refreshFromGitHub() {
 
   try {
     const response = await fetch(
-      `https://api.github.com/users/${encodeURIComponent(shelf.githubUser || "wert-coder")}/repos?per_page=100&sort=pushed&direction=desc&type=public`,
+      `https://api.github.com/users/${encodeURIComponent(snapshot.githubUser || "wert-coder")}/repos?per_page=100&sort=pushed&direction=desc&type=public`,
       {
         headers: {
           Accept: "application/vnd.github+json",
@@ -514,7 +506,6 @@ async function refreshFromGitHub() {
 
     const repos = await response.json();
     let changed = false;
-    let added = 0;
 
     for (const repo of repos) {
       if (repo.private || repo.fork || repo.archived) continue;
@@ -531,7 +522,6 @@ async function refreshFromGitHub() {
         changed = true;
       } else {
         projects.push(autoProject(repo, projects.length));
-        added += 1;
         changed = true;
       }
     }
@@ -540,18 +530,11 @@ async function refreshFromGitHub() {
     liveRefreshComplete = true;
 
     if (changed) {
-      renderFilters();
       renderIndex();
       updateStats();
     }
 
     renderSyncNote("live");
-
-    if (added > 0) {
-      // New public repos are appended to the index; the curated shelf stays curated.
-      renderFilters();
-      renderIndex();
-    }
   } catch {
     liveRefreshComplete = true;
     renderSyncNote("offline");
@@ -565,17 +548,15 @@ async function refreshFromGitHub() {
 
 function syncThemeUI() {
   const theme = root.dataset.theme === "day" ? "day" : "night";
+  const label = theme === "day" ? "Switch to dark mode" : "Switch to light mode";
+
   if (themeToggle) {
-    themeToggle.setAttribute(
-      "aria-label",
-      theme === "day" ? "Switch to after-dark mode" : "Switch to daylight mode",
-    );
+    themeToggle.setAttribute("aria-label", label);
+    themeToggle.setAttribute("title", label);
   }
-  if (themeLabel) {
-    themeLabel.textContent = theme === "day" ? "After dark" : "Daylight";
-  }
+
   if (metaThemeColor) {
-    metaThemeColor.setAttribute("content", theme === "day" ? "#f3efe5" : "#0c0d0b");
+    metaThemeColor.setAttribute("content", theme === "day" ? "#f2ede2" : "#0b0c0a");
   }
 }
 
@@ -584,9 +565,9 @@ if (themeToggle) {
     const nextTheme = root.dataset.theme === "day" ? "night" : "day";
     root.dataset.theme = nextTheme;
     try {
-      localStorage.setItem("small-hours-theme", nextTheme);
+      localStorage.setItem("wert-index-theme", nextTheme);
     } catch {
-      // Theme still applies for this visit.
+      // The theme still applies for this visit.
     }
     syncThemeUI();
   });
@@ -598,85 +579,52 @@ syncThemeUI();
 
 function updateHeader() {
   if (!header) return;
-  header.classList.toggle("is-scrolled", window.scrollY > 16);
+  header.classList.toggle("is-scrolled", window.scrollY > 8);
 }
 
 window.addEventListener("scroll", updateHeader, { passive: true });
 updateHeader();
 
-/* Reveal on scroll */
+/* Section navigation */
 
-let revealObserver;
-if (!reducedMotion.matches && "IntersectionObserver" in window) {
-  revealObserver = new IntersectionObserver(
+if (navLinks.length > 0 && "IntersectionObserver" in window) {
+  const sections = navLinks
+    .map((link) => document.querySelector(link.getAttribute("href")))
+    .filter(Boolean);
+  const visibleSections = new Set();
+
+  const sectionObserver = new IntersectionObserver(
     (entries) => {
       for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        entry.target.classList.add("is-revealed");
-        revealObserver.unobserve(entry.target);
+        if (entry.isIntersecting) visibleSections.add(entry.target.id);
+        else visibleSections.delete(entry.target.id);
+      }
+
+      const current = ["work", "index", "about"].find((id) => visibleSections.has(id));
+
+      for (const link of navLinks) {
+        const active = link.dataset.nav === current;
+        link.classList.toggle("is-current", active);
+        if (active) link.setAttribute("aria-current", "true");
+        else link.removeAttribute("aria-current");
       }
     },
-    { threshold: 0.08, rootMargin: "0px 0px -5% 0px" },
+    { rootMargin: "-28% 0px -62% 0px", threshold: 0 },
   );
+
+  for (const section of sections) sectionObserver.observe(section);
 }
 
-function observeReveals(scope = document) {
-  const elements = scope.querySelectorAll("[data-reveal]:not(.is-revealed)");
-
-  if (!revealObserver) {
-    for (const element of elements) element.classList.add("is-revealed");
-    return;
-  }
-
-  for (const element of elements) revealObserver.observe(element);
-}
-
-/* Index filters and previews */
+/* Index filters */
 
 if (filtersEl) {
   filtersEl.addEventListener("click", (event) => {
     const button = event.target.closest("button[data-filter]");
     if (!button) return;
     activeCategory = button.dataset.filter || "All";
-    renderFilters();
+    syncFilterState();
     applyFilter();
   });
-}
-
-function movePreview(event) {
-  if (!hoverPreview || !finePointer.matches) return;
-  const width = 246;
-  const height = 152;
-  const left = Math.min(Math.max(event.clientX + 24, 12), window.innerWidth - width - 12);
-  const top = Math.min(Math.max(event.clientY - height / 2, 12), window.innerHeight - height - 12);
-  hoverPreview.style.left = `${left}px`;
-  hoverPreview.style.top = `${top}px`;
-}
-
-if (indexRowsEl && hoverPreview && hoverImage) {
-  indexRowsEl.addEventListener("pointerover", (event) => {
-    if (!finePointer.matches) return;
-    const row = event.target.closest(".index-row");
-    const preview = safeUrl(row?.dataset.preview);
-    if (!row || !preview) return;
-    hoverImage.src = preview;
-    hoverPreview.classList.add("is-active");
-    movePreview(event);
-  });
-
-  indexRowsEl.addEventListener("pointermove", (event) => {
-    if (hoverPreview.classList.contains("is-active")) movePreview(event);
-  });
-
-  indexRowsEl.addEventListener("pointerleave", () => {
-    hoverPreview.classList.remove("is-active");
-  });
-
-  window.addEventListener(
-    "scroll",
-    () => hoverPreview.classList.remove("is-active"),
-    { passive: true },
-  );
 }
 
 /* Footer */
@@ -691,9 +639,8 @@ renderFilters();
 renderIndex();
 updateStats();
 renderSyncNote();
-observeReveals();
 
-/* Refresh metadata from GitHub after the static shelf has painted. */
+/* Refresh metadata from GitHub after the static index has painted. */
 
 window.setTimeout(() => {
   if (!liveRefreshComplete) refreshFromGitHub();

@@ -9,14 +9,14 @@ permissions:
   contents: write
 
 concurrency:
-  group: shelf-sync
+  group: project-sync
   cancel-in-progress: true
 
 jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out the shelf
+      - name: Check out the repository
         uses: actions/checkout@v4
 
       - name: Set up Node
@@ -36,7 +36,7 @@ jobs:
       - name: Commit changes, if any
         run: |
           if git diff --quiet -- src/data/projects.json; then
-            echo "Shelf is already current."
+            echo "Snapshot is already current."
             exit 0
           fi
           git config user.name "github-actions[bot]"

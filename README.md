@@ -1,18 +1,17 @@
-# Small Hours
+# Wert Index
 
-**A working shelf of games, tools and experiments. No résumé. Just the work.**
+**Games, tools and experiments by @wert-coder.**
 
-Small Hours is a small, static project index for public GitHub work. It is deliberately
-not a personal-name portfolio: the site is built around the projects and a GitHub handle,
-with no bio, headshot, employment history or contact database.
+A small static index of the projects I make in my own time. Project details come from
+GitHub, so the page stays current without a redeploy.
 
-**Live:** [small-hours-site.wert-coder.workers.dev](https://small-hours-site.wert-coder.workers.dev)
+**Live:** [wert-index.wert-coder.workers.dev](https://wert-index.wert-coder.workers.dev)
 
-![Small Hours](public/media/og.jpg)
+![Wert Index](public/media/og.jpg)
 
 ## What it does
 
-- Shows a curated, featured shelf plus a filterable index of public projects.
+- Shows a curated, featured set plus a filterable index of public projects.
 - Pulls public repository metadata from the GitHub REST API at runtime, so newly pushed
   public projects appear without a redeploy.
 - Keeps a checked-in fallback snapshot in `src/data/projects.json` for when GitHub is
@@ -44,7 +43,7 @@ The public GitHub account and curated project metadata live in
 
 1. Add a public repository to the `curated` array for a custom title, blurb, image,
    category, tags or layout.
-2. Add a repository name to `exclude` if it should not appear on the shelf.
+2. Add a repository name to `exclude` if it should not appear on the site.
 3. Refresh the fallback snapshot:
 
 ```sh
@@ -57,7 +56,7 @@ checked-in snapshot is what appears when GitHub cannot be reached.
 ### Project image
 
 Put a screenshot in `public/media/`, then point the project's `image` field at it, for
-example `"/media/my-project.jpg"`. The first image is used as the social/index preview.
+example `"/media/my-project.jpg"`. The first image is used for the card and index thumbnail.
 For a three-phone collage, use a `gallery` array instead of a single image.
 
 ## Build and deploy
@@ -68,8 +67,8 @@ npm run deploy
 ```
 
 `npm run deploy` builds `dist/` and publishes it with Wrangler as the Cloudflare
-static-assets project `small-hours-site`. Cloudflare Pages is now part of Workers, so the
-project lives at `small-hours-site.wert-coder.workers.dev`.
+static-assets project `wert-index`. Cloudflare Pages is now part of Workers, so the
+project lives at `wert-index.wert-coder.workers.dev`.
 
 To keep the GitHub fallback current without touching the live site, the
 [`Sync public projects`](.github/workflows/sync.yml) workflow runs daily and commits

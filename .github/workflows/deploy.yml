@@ -16,7 +16,7 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out the shelf
+      - name: Check out the repository
         uses: actions/checkout@v4
 
       - name: Set up Node

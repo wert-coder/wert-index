@@ -1,11 +1,11 @@
 {
-  "name": "Small Hours",
-  "short_name": "Small Hours",
-  "description": "A working shelf of games, tools and experiments.",
+  "name": "Wert Index",
+  "short_name": "Wert Index",
+  "description": "Games, tools and experiments by @wert-coder.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0c0d0b",
-  "theme_color": "#0c0d0b",
+  "background_color": "#0b0c0a",
+  "theme_color": "#0b0c0a",
   "icons": [
     {
       "src": "/favicon.svg",

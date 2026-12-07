@@ -1,9 +1,9 @@
 {
-  "name": "small-hours",
+  "name": "wert-index",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "A working shelf of games, tools and experiments. Public GitHub projects, no résumé.",
+  "description": "Games, tools and experiments by @wert-coder.",
   "author": "wert-coder",
   "license": "MIT",
   "engines": {
@@ -23,7 +23,6 @@
   },
   "dependencies": {
     "@fontsource-variable/manrope": "^5.3.2",
-    "@fontsource/ibm-plex-mono": "^5.3.2",
     "@fontsource/instrument-serif": "^5.3.1"
   }
 }

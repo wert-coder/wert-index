@@ -22,7 +22,7 @@ apiUrl.searchParams.set("type", "public");
 
 const headers = {
   Accept: "application/vnd.github+json",
-  "User-Agent": "small-hours-site",
+  "User-Agent": "wert-index",
   "X-GitHub-Api-Version": "2022-11-28",
 };
 
@@ -59,6 +59,15 @@ function humaniseTopic(topic) {
   return topic
     .replace(/[-_]+/g, " ")
     .replace(/\b\w/g, (letter) => letter.toUpperCase());
+}
+
+function shorten(text, limit = 92) {
+  const clean = String(text ?? "").replace(/\s+/g, " ").trim();
+  if (clean.length <= limit) return clean;
+
+  const cut = clean.slice(0, limit);
+  const lastSpace = cut.lastIndexOf(" ");
+  return `${cut.slice(0, lastSpace > 40 ? lastSpace : limit).replace(/[,.;:!?-]+$/, "")}…`;
 }
 
 function categoryFor(repo) {
@@ -107,12 +116,15 @@ remainingRepos.forEach((repo, index) => {
   const topics = (repo.topics ?? []).slice(0, 3).map(humaniseTopic);
   const year = repo.created_at ? String(new Date(repo.created_at).getUTCFullYear()) : "";
 
+  const blurb =
+    repo.description ||
+    "A public project from the index. The README has the details.";
+
   projects.push({
     repo: repo.name,
     title: repo.name,
-    blurb:
-      repo.description ||
-      "A public experiment from the Small Hours shelf. The README has the details.",
+    short: shorten(blurb),
+    blurb,
     category: categoryFor(repo),
     tags: topics.length > 0 ? topics : repo.language ? [repo.language] : ["Repository"],
     status: "Public repo",
