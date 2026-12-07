@@ -1,0 +1,221 @@
+{
+  "generatedAt": "2026-12-07T04:58:48.029Z",
+  "githubUser": "wert-coder",
+  "siteName": "Small Hours",
+  "siteUrl": "https://small-hours-site.wert-coder.workers.dev",
+  "exclude": [
+    "playground"
+  ],
+  "projects": [
+    {
+      "repo": "globehunt",
+      "title": "GlobeHunt",
+      "blurb": "A local-first geography game on a real 3D globe. Spin the world, follow the heat, find the country. No accounts, no tracking, and it works offline.",
+      "category": "Games",
+      "tags": [
+        "Vanilla JS",
+        "PWA",
+        "Offline-first"
+      ],
+      "status": "Live",
+      "statusTone": "live",
+      "note": "v1.0.14",
+      "layout": "feature",
+      "order": 1,
+      "year": "2026",
+      "accent": "#57e6ff",
+      "image": "/media/globehunt.jpg",
+      "imageAlt": "GlobeHunt game screen with a dark world map and country guess panel",
+      "liveUrl": "https://wert-coder.github.io/globehunt/",
+      "sourceUrl": "https://github.com/wert-coder/globehunt",
+      "curated": true,
+      "remote": {
+        "description": "A local-first, offline country-guessing game on an interactive 3D globe.",
+        "homepage": "https://wert-coder.github.io/globehunt/",
+        "language": "JavaScript",
+        "topics": [
+          "canvas",
+          "country-guessing",
+          "geography-game",
+          "globe",
+          "natural-earth",
+          "offline-first",
+          "pwa",
+          "vanilla-javascript"
+        ],
+        "stars": 0,
+        "forks": 0,
+        "pushedAt": "2026-12-06T17:52:31Z",
+        "createdAt": "2026-11-29T11:59:21Z",
+        "url": "https://github.com/wert-coder/globehunt"
+      }
+    },
+    {
+      "repo": "sodium",
+      "title": "Sodium",
+      "blurb": "A moody open-world crime sandbox in Nightfall City. A district-scale city with driving, gunplay, a wanted system, and jobs that pay.",
+      "category": "Games",
+      "tags": [
+        "Godot 4",
+        "GDScript",
+        "Open world"
+      ],
+      "status": "In progress",
+      "statusTone": "build",
+      "note": "Milestone 0.4",
+      "layout": "portrait",
+      "order": 2,
+      "year": "2026",
+      "accent": "#ffb45c",
+      "image": "/media/sodium.jpg",
+      "imageAlt": "Sodium gameplay in a rainy Nightfall City street at night",
+      "sourceUrl": "https://github.com/wert-coder/sodium",
+      "curated": true,
+      "remote": {
+        "description": "Sodium — a moody open-world crime sandbox set in Nightfall City. Built with Godot 4.",
+        "homepage": "",
+        "language": "GDScript",
+        "topics": [
+          "crime-sandbox",
+          "game",
+          "gdscript",
+          "godot",
+          "godot4",
+          "open-world"
+        ],
+        "stars": 0,
+        "forks": 0,
+        "pushedAt": "2026-12-06T18:44:55Z",
+        "createdAt": "2026-11-30T04:31:45Z",
+        "url": "https://github.com/wert-coder/sodium"
+      }
+    },
+    {
+      "repo": "matinee",
+      "title": "Matinee",
+      "blurb": "Film discovery that learns from one loved movie. Real recommendations with plain-language reasons and where to stream them.",
+      "category": "Tools",
+      "tags": [
+        "Recommender",
+        "React",
+        "Cloudflare"
+      ],
+      "status": "Live",
+      "statusTone": "live",
+      "note": "Public beta",
+      "layout": "standard",
+      "order": 3,
+      "year": "2026",
+      "accent": "#ff6b4a",
+      "image": "/media/matinee.jpg",
+      "imageAlt": "Matinee film discovery screen showing a personalised movie pick",
+      "liveUrl": "https://matinee.wert-coder.workers.dev",
+      "sourceUrl": "https://github.com/wert-coder/matinee",
+      "curated": true,
+      "remote": {
+        "description": "A private film desk: matrix-factorisation recommendations from MovieLens 25M, on Cloudflare Workers.",
+        "homepage": "https://matinee.wert-coder.workers.dev",
+        "language": "TypeScript",
+        "topics": [
+          "cloudflare-workers",
+          "machine-learning",
+          "movielens",
+          "react",
+          "recommender-systems"
+        ],
+        "stars": 0,
+        "forks": 0,
+        "pushedAt": "2026-12-06T17:33:32Z",
+        "createdAt": "2026-12-03T07:36:24Z",
+        "url": "https://github.com/wert-coder/matinee"
+      }
+    },
+    {
+      "repo": "transmute",
+      "title": "Transmute",
+      "blurb": "A private file converter that never uploads your files. PDFs to images, plus documents, data, audio and video, all in the browser.",
+      "category": "Tools",
+      "tags": [
+        "React",
+        "WASM",
+        "Client-side"
+      ],
+      "status": "Live",
+      "statusTone": "live",
+      "note": "v1",
+      "layout": "standard",
+      "order": 4,
+      "year": "2026",
+      "accent": "#8ba6ff",
+      "image": "/media/transmute.jpg",
+      "imageAlt": "Transmute file converter start screen for PDF to images",
+      "liveUrl": "https://transmute-app.pages.dev",
+      "sourceUrl": "https://github.com/wert-coder/transmute",
+      "curated": true,
+      "remote": {
+        "description": "Private, browser-only file converter with a PDF-to-images-first flow. 100% client-side.",
+        "homepage": "https://transmute-app.pages.dev",
+        "language": "TypeScript",
+        "topics": [
+          "client-side",
+          "file-converter",
+          "pdf",
+          "privacy",
+          "react",
+          "typescript",
+          "wasm"
+        ],
+        "stars": 0,
+        "forks": 0,
+        "pushedAt": "2026-12-06T17:47:20Z",
+        "createdAt": "2026-11-29T11:57:28Z",
+        "url": "https://github.com/wert-coder/transmute"
+      }
+    },
+    {
+      "repo": "memorymirror",
+      "title": "MemoryMirror",
+      "blurb": "A calm, privacy-first memory companion. Familiar faces, conversation notes, and the little details that matter, kept on device.",
+      "category": "Experiments",
+      "tags": [
+        "On-device ML",
+        "PWA",
+        "Accessibility"
+      ],
+      "status": "Prototype",
+      "statusTone": "proto",
+      "note": "Phone prototype",
+      "layout": "banner",
+      "order": 5,
+      "year": "2026",
+      "accent": "#9dffd8",
+      "image": "/media/memorymirror-mirror.jpg",
+      "imageAlt": "MemoryMirror phone screens showing the mirror, moments timeline and people",
+      "gallery": [
+        "/media/memorymirror-mirror.jpg",
+        "/media/memorymirror-timeline.jpg",
+        "/media/memorymirror-people.jpg"
+      ],
+      "liveUrl": "https://memorymirror-app.pages.dev",
+      "sourceUrl": "https://github.com/wert-coder/memorymirror",
+      "curated": true,
+      "remote": {
+        "description": "A calm, privacy-first memory companion for the people you love.",
+        "homepage": "https://memorymirror-app.pages.dev",
+        "language": "TypeScript",
+        "topics": [
+          "cloudflare-pages",
+          "face-recognition",
+          "privacy",
+          "pwa",
+          "react"
+        ],
+        "stars": 0,
+        "forks": 0,
+        "pushedAt": "2026-12-06T17:45:58Z",
+        "createdAt": "2026-12-01T04:52:59Z",
+        "url": "https://github.com/wert-coder/memorymirror"
+      }
+    }
+  ]
+}

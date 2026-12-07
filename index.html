@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en" data-theme="night">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#0c0d0b" />
+    <meta
+      name="description"
+      content="Small Hours is a working shelf of games, tools and experiments by @wert-coder. Public projects, live links and source code in one place."
+    />
+    <meta name="author" content="wert-coder" />
+    <meta name="robots" content="index, follow" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Small Hours" />
+    <meta property="og:title" content="Small Hours — things made after hours" />
+    <meta
+      property="og:description"
+      content="A working shelf of games, tools and experiments. No résumé. Just the work."
+    />
+    <meta property="og:url" content="https://small-hours-site.wert-coder.workers.dev/" />
+    <meta property="og:image" content="https://small-hours-site.wert-coder.workers.dev/media/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Small Hours — things made after hours" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Small Hours — things made after hours" />
+    <meta
+      name="twitter:description"
+      content="A working shelf of games, tools and experiments. No résumé. Just the work."
+    />
+    <meta name="twitter:image" content="https://small-hours-site.wert-coder.workers.dev/media/og.jpg" />
+
+    <title>Small Hours — things made after hours</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="canonical" href="https://small-hours-site.wert-coder.workers.dev/" />
+    <script src="/theme-init.js"></script>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#work">Skip to the work</a>
+
+    <div class="page-glow" aria-hidden="true"></div>
+
+    <header class="site-header" data-header>
+      <div class="site-header__inner">
+        <a class="brand" href="#top" aria-label="Small Hours, back to top">
+          <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+            <circle cx="16" cy="16" r="13.5" fill="none" stroke="currentColor" stroke-width="1.5" />
+            <path d="M20.8 8.7a8.2 8.2 0 1 0 0 14.6 9.6 9.6 0 0 1 0-14.6Z" fill="currentColor" />
+            <circle cx="23.2" cy="9.4" r="1.6" fill="var(--accent)" />
+          </svg>
+          <span class="brand__name">Small Hours</span>
+          <span class="brand__edition">EST. 2026</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Main navigation">
+          <a href="#work">Work</a>
+          <a href="#index">Index</a>
+          <a href="#about">About</a>
+        </nav>
+
+        <div class="site-header__actions">
+          <a
+            class="github-link"
+            href="https://github.com/wert-coder"
+            target="_blank"
+            rel="me noopener noreferrer"
+          >
+            <span>GitHub</span>
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+          <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to daylight mode">
+            <svg class="theme-toggle__sun" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.5" />
+              <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            </svg>
+            <svg class="theme-toggle__moon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20.2 15.1A8.6 8.6 0 0 1 8.9 3.8 8.6 8.6 0 1 0 20.2 15.1Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+            </svg>
+            <span class="theme-toggle__label" data-theme-label>Daylight</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero__top">
+          <p class="eyebrow" data-reveal>
+            <span class="live-dot" aria-hidden="true"></span>
+            A working index of games, tools &amp; experiments
+          </p>
+
+          <div class="hero__stamp" aria-hidden="true">
+            <svg viewBox="0 0 160 160">
+              <defs>
+                <path id="stamp-circle" d="M80,80 m-59,0 a59,59 0 1,1 118,0 a59,59 0 1,1 -118,0" />
+              </defs>
+              <circle cx="80" cy="80" r="78" fill="none" stroke="currentColor" stroke-opacity=".22" />
+              <text>
+                <textPath href="#stamp-circle" startOffset="0%">SMALL HOURS · BUILT AFTER DARK · SMALL HOURS ·</textPath>
+              </text>
+              <path d="M80 60v40M60 80h40M66.2 66.2l27.6 27.6M93.8 66.2 66.2 93.8" stroke="currentColor" stroke-width="1" stroke-opacity=".55" />
+              <circle cx="80" cy="80" r="6" fill="var(--accent)" />
+            </svg>
+          </div>
+        </div>
+
+        <h1 class="hero__title" id="hero-title" data-reveal>
+          <span>Things made</span>
+          <em>after hours<span class="hero__asterisk">*</span></em>
+        </h1>
+
+        <div class="hero__lower">
+          <p class="hero__intro" data-reveal>
+            A shelf for the games, tools and odd little experiments that started with
+            “what if I just built it?” Some are finished. Some are still becoming.
+            All of them live here.
+          </p>
+
+          <div class="hero__stats" data-reveal aria-label="Shelf statistics">
+            <div class="stat">
+              <strong data-stat-projects>—</strong>
+              <span>public projects</span>
+            </div>
+            <div class="stat">
+              <strong data-stat-live>—</strong>
+              <span>live things</span>
+            </div>
+            <div class="stat">
+              <strong data-stat-updated>—</strong>
+              <span>last activity</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__foot" data-reveal>
+          <a class="scroll-link" href="#work">
+            Browse the shelf
+            <span class="scroll-link__icon" aria-hidden="true">
+              <svg viewBox="0 0 16 16"><path d="M8 2v11M3.5 8.5 8 13l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </span>
+          </a>
+          <p class="hero__footnote">
+            <span class="hero__footnote-mark">*</span>
+            No résumé. No headshot. Just the work.
+          </p>
+        </div>
+      </section>
+
+      <section class="section section--work" id="work" aria-labelledby="work-title">
+        <div class="section-head" data-reveal>
+          <div>
+            <p class="kicker"><span>01</span> Selected work</p>
+            <h2 id="work-title">On the shelf</h2>
+          </div>
+          <p class="section-head__note">
+            The current favourites. Built for the joy of finding out whether the idea
+            would hold together.
+          </p>
+        </div>
+
+        <div class="project-grid" data-project-grid></div>
+      </section>
+
+      <section class="section section--index" id="index" aria-labelledby="index-title">
+        <div class="section-head" data-reveal>
+          <div>
+            <p class="kicker"><span>02</span> The whole shelf</p>
+            <h2 id="index-title">The index</h2>
+          </div>
+          <p class="section-head__note">
+            Everything public, newest first. This list is alive: it reads public
+            repositories straight from GitHub.
+          </p>
+        </div>
+
+        <div class="index-toolbar" data-reveal>
+          <div class="filters" data-filters aria-label="Filter projects by kind"></div>
+          <p class="index-count" data-index-count aria-live="polite">Loading the shelf…</p>
+        </div>
+
+        <div class="index-table" data-index-table>
+          <div class="index-table__head" aria-hidden="true">
+            <span>No.</span>
+            <span>Project</span>
+            <span>Kind</span>
+            <span>Status</span>
+            <span>Updated</span>
+            <span></span>
+          </div>
+          <div data-index-rows></div>
+        </div>
+
+        <p class="index-footnote" data-reveal>
+          <span class="live-dot" aria-hidden="true"></span>
+          <span data-sync-note>Syncing with GitHub…</span>
+        </p>
+      </section>
+
+      <section class="section section--about" id="about" aria-labelledby="about-title">
+        <div class="about">
+          <div class="about__head" data-reveal>
+            <p class="kicker"><span>03</span> About the shelf</p>
+            <h2 id="about-title">Not a résumé.<br /><em>An attic.</em></h2>
+          </div>
+
+          <div class="about__copy" data-reveal>
+            <p class="about__lead">
+              Small Hours is where I keep the things I make when an idea gets loud
+              enough to interrupt everything else.
+            </p>
+            <p>
+              A game engine becomes a city. A file converter becomes a lesson in
+              WebAssembly. A mirror becomes a way to remember. The projects are
+              different, but the reason is the same: build it, learn something, put it
+              somewhere it won’t disappear into a folder called
+              <code>final-final-v2</code>.
+            </p>
+            <p>
+              The shelf updates from GitHub, so new public work finds its way here
+              without ceremony. Private work stays private. There is no newsletter,
+              no tracking and no personal-brand theatre.
+            </p>
+          </div>
+
+          <dl class="about__facts" data-reveal>
+            <div><dt>Shelf opened</dt><dd>2026</dd></div>
+            <div><dt>Built with</dt><dd>Vite, CSS &amp; stubbornness</dd></div>
+            <div><dt>Code</dt><dd><a href="https://github.com/wert-coder/small-hours" target="_blank" rel="noopener noreferrer">MIT, on GitHub ↗</a></dd></div>
+            <div><dt>Data</dt><dd>Public GitHub repos only</dd></div>
+            <div><dt>Tracking</dt><dd>None. Not even a little.</dd></div>
+          </dl>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer__top" data-reveal>
+        <p class="kicker">End of the shelf</p>
+        <p class="site-footer__big">See you in the <em>small hours.</em></p>
+        <a
+          class="footer-link"
+          href="https://github.com/wert-coder"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Find the source on GitHub
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+      <div class="site-footer__bottom">
+        <span>© <span data-year>2026</span> Small Hours</span>
+        <span>Built by <a href="https://github.com/wert-coder" target="_blank" rel="me noopener noreferrer">@wert-coder</a></span>
+        <span><a href="https://github.com/wert-coder/small-hours" target="_blank" rel="noopener noreferrer">Source · MIT</a></span>
+        <span>No cookies, no analytics</span>
+        <a class="back-to-top" href="#top">Back to top ↑</a>
+      </div>
+    </footer>
+
+    <div class="hover-preview" data-hover-preview aria-hidden="true">
+      <img alt="" data-hover-image />
+    </div>
+
+    <noscript>
+      <div class="noscript">This shelf uses JavaScript to pull projects from GitHub. The source links are in the footer.</div>
+    </noscript>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

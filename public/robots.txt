@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://small-hours-site.wert-coder.workers.dev/sitemap.xml

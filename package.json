@@ -1,0 +1,29 @@
+{
+  "name": "small-hours",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A working shelf of games, tools and experiments. Public GitHub projects, no résumé.",
+  "author": "wert-coder",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "npm run build && wrangler dev",
+    "sync": "node scripts/sync-github.mjs",
+    "deploy": "npm run build && wrangler deploy"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^1.72.1",
+    "vite": "^8.4.1",
+    "wrangler": "^4.171.0"
+  },
+  "dependencies": {
+    "@fontsource-variable/manrope": "^5.3.2",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@fontsource/instrument-serif": "^5.3.1"
+  }
+}
