@@ -17,7 +17,7 @@
   --proto: #c4b2f0;
   --header-bg: rgba(10, 10, 10, 0.97);
   --radius: 12px;
-  --page: clamp(1320px, 89.6vw, 1720px);
+  --page: 1320px;
   --pad: 40px;
   --ease: cubic-bezier(0.22, 0.72, 0.2, 1);
   color-scheme: dark;
@@ -304,8 +304,10 @@ html[data-theme="day"] .theme-toggle__moon {
   display: flex;
   flex-direction: column;
   width: min(100%, var(--page));
+  min-height: min(820px, 100svh);
   margin: 0 auto;
-  padding: 104px var(--pad) 0;
+  justify-content: flex-start;
+  padding: 104px var(--pad) 28px;
 }
 
 .eyebrow {
@@ -320,6 +322,7 @@ html[data-theme="day"] .theme-toggle__moon {
   color: var(--muted-strong);
   text-decoration-color: var(--line-strong);
   text-underline-offset: 3px;
+  white-space: nowrap;
   transition: color 0.2s ease;
 }
 
@@ -328,9 +331,9 @@ html[data-theme="day"] .theme-toggle__moon {
 }
 
 .hero__title {
-  margin: 30px 0 clamp(42px, 5vw, 64px);
+  margin: auto 0;
   font-family: var(--font-sans);
-  font-size: clamp(2.9rem, 7.5vw, 9rem);
+  font-size: clamp(2.9rem, 6.4vw, 6rem);
   font-weight: 500;
   letter-spacing: -0.065em;
   line-height: 1.02;
@@ -1463,13 +1466,12 @@ html[data-theme="day"] .theme-toggle__moon {
   }
 
   .hero {
-    min-height: auto;
     padding-top: 106px;
     padding-bottom: 24px;
   }
 
   .hero__title {
-    margin: 24px 0 36px;
+    margin: auto 0;
     font-size: clamp(2.6rem, 11.5vw, 4.2rem);
     line-height: 1.04;
   }
@@ -1638,6 +1640,10 @@ html[data-theme="day"] .theme-toggle__moon {
 @media (max-width: 440px) {
   .hero__title {
     font-size: clamp(2.5rem, 12vw, 3rem);
+  }
+
+  .stat strong {
+    font-size: 1.5rem;
   }
 
   .hero__stats {
