@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T12:04:07.416Z",
+  "generatedAt": "2026-12-08T04:24:51.826Z",
   "githubUser": "wert-coder",
   "siteName": "Wert Index",
   "siteUrl": "https://index.wert-coder.workers.dev",
@@ -47,7 +47,7 @@
         ],
         "stars": 0,
         "forks": 0,
-        "pushedAt": "2026-12-06T17:52:31Z",
+        "pushedAt": "2026-12-08T03:05:55Z",
         "createdAt": "2026-11-29T11:59:21Z",
         "url": "https://github.com/wert-coder/globehunt"
       }
@@ -86,9 +86,9 @@
           "godot4",
           "open-world"
         ],
-        "stars": 0,
+        "stars": 1,
         "forks": 0,
-        "pushedAt": "2026-12-07T09:46:15Z",
+        "pushedAt": "2026-12-08T04:19:11Z",
         "createdAt": "2026-11-30T04:31:45Z",
         "url": "https://github.com/wert-coder/sodium"
       }
@@ -172,7 +172,7 @@
         ],
         "stars": 0,
         "forks": 0,
-        "pushedAt": "2026-12-06T17:47:20Z",
+        "pushedAt": "2026-12-07T15:21:32Z",
         "createdAt": "2026-11-29T11:57:28Z",
         "url": "https://github.com/wert-coder/transmute"
       }
@@ -218,7 +218,7 @@
         ],
         "stars": 0,
         "forks": 0,
-        "pushedAt": "2026-12-07T11:55:33Z",
+        "pushedAt": "2026-12-08T02:08:28Z",
         "createdAt": "2026-12-07T08:15:03Z",
         "url": "https://github.com/wert-coder/bgcut"
       }
@@ -264,7 +264,7 @@
         ],
         "stars": 0,
         "forks": 0,
-        "pushedAt": "2026-12-06T17:45:58Z",
+        "pushedAt": "2026-12-07T15:07:12Z",
         "createdAt": "2026-12-01T04:52:59Z",
         "url": "https://github.com/wert-coder/memorymirror"
       }
@@ -309,9 +309,42 @@
         ],
         "stars": 0,
         "forks": 0,
-        "pushedAt": "2026-12-07T11:48:24Z",
+        "pushedAt": "2026-12-07T15:35:40Z",
         "createdAt": "2026-12-06T04:43:25Z",
         "url": "https://github.com/wert-coder/TouchPet"
+      }
+    },
+    {
+      "repo": "wert-coder",
+      "title": "wert-coder",
+      "short": "Release notes for a person. Things made after hours.",
+      "blurb": "Release notes for a person. Things made after hours.",
+      "category": "Experiments",
+      "tags": [
+        "Repository"
+      ],
+      "status": "Public repo",
+      "statusTone": "repo",
+      "note": "Source",
+      "layout": "list",
+      "order": 100,
+      "year": "2026",
+      "accent": "#d7ff64",
+      "image": null,
+      "imageAlt": "",
+      "liveUrl": null,
+      "sourceUrl": "https://github.com/wert-coder/wert-coder",
+      "curated": false,
+      "remote": {
+        "description": "Release notes for a person. Things made after hours.",
+        "homepage": "",
+        "language": null,
+        "topics": [],
+        "stars": 0,
+        "forks": 0,
+        "pushedAt": "2026-12-08T04:23:22Z",
+        "createdAt": "2026-12-08T04:23:17Z",
+        "url": "https://github.com/wert-coder/wert-coder"
       }
     }
   ]
