@@ -2,7 +2,7 @@
   "githubUser": "wert-coder",
   "siteName": "Wert Index",
   "siteUrl": "https://index.wert-coder.workers.dev",
-  "exclude": ["playground", "wert-index"],
+  "exclude": ["playground", "wert-coder", "wert-index"],
   "curated": [
     {
       "repo": "globehunt",

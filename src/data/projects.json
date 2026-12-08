@@ -1,10 +1,11 @@
 {
-  "generatedAt": "2026-12-08T04:24:51.826Z",
+  "generatedAt": "2026-12-08T05:27:26.890Z",
   "githubUser": "wert-coder",
   "siteName": "Wert Index",
   "siteUrl": "https://index.wert-coder.workers.dev",
   "exclude": [
     "playground",
+    "wert-coder",
     "wert-index"
   ],
   "projects": [
@@ -312,39 +313,6 @@
         "pushedAt": "2026-12-07T15:35:40Z",
         "createdAt": "2026-12-06T04:43:25Z",
         "url": "https://github.com/wert-coder/TouchPet"
-      }
-    },
-    {
-      "repo": "wert-coder",
-      "title": "wert-coder",
-      "short": "Release notes for a person. Things made after hours.",
-      "blurb": "Release notes for a person. Things made after hours.",
-      "category": "Experiments",
-      "tags": [
-        "Repository"
-      ],
-      "status": "Public repo",
-      "statusTone": "repo",
-      "note": "Source",
-      "layout": "list",
-      "order": 100,
-      "year": "2026",
-      "accent": "#d7ff64",
-      "image": null,
-      "imageAlt": "",
-      "liveUrl": null,
-      "sourceUrl": "https://github.com/wert-coder/wert-coder",
-      "curated": false,
-      "remote": {
-        "description": "Release notes for a person. Things made after hours.",
-        "homepage": "",
-        "language": null,
-        "topics": [],
-        "stars": 0,
-        "forks": 0,
-        "pushedAt": "2026-12-08T04:23:22Z",
-        "createdAt": "2026-12-08T04:23:17Z",
-        "url": "https://github.com/wert-coder/wert-coder"
       }
     }
   ]
