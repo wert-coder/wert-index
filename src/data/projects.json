@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T04:49:07.921Z",
+  "generatedAt": "2026-12-10T03:37:21.360Z",
   "githubUser": "wert-coder",
   "siteName": "Wert Index",
   "siteUrl": "https://index.wert-coder.workers.dev",
@@ -48,7 +48,7 @@
         ],
         "stars": 0,
         "forks": 0,
-        "pushedAt": "2026-12-08T11:22:05Z",
+        "pushedAt": "2026-12-09T12:01:21Z",
         "createdAt": "2026-11-29T11:59:21Z",
         "url": "https://github.com/wert-coder/globehunt"
       }
@@ -89,7 +89,7 @@
         ],
         "stars": 1,
         "forks": 0,
-        "pushedAt": "2026-12-09T01:13:14Z",
+        "pushedAt": "2026-12-10T03:33:54Z",
         "createdAt": "2026-11-30T04:31:45Z",
         "url": "https://github.com/wert-coder/sodium"
       }
@@ -179,6 +179,49 @@
       }
     },
     {
+      "repo": "tokensight",
+      "title": "Tokensight",
+      "short": "Token usage and cost reports for OpenCode.",
+      "blurb": "Token usage and cost reports for OpenCode. Every session and project, in the TUI or terminal, without spending the tokens it measures.",
+      "category": "Tools",
+      "tags": [
+        "TypeScript",
+        "OpenCode",
+        "CLI"
+      ],
+      "status": "Released",
+      "statusTone": "repo",
+      "note": "v0.4.1",
+      "layout": "standard",
+      "order": 5,
+      "year": "2026",
+      "accent": "#d97757",
+      "image": "/media/tokensight.png",
+      "imageAlt": "Tokensight terminal report showing all-time token usage, cost, and daily activity",
+      "sourceUrl": "https://github.com/wert-coder/tokensight",
+      "curated": true,
+      "remote": {
+        "description": "Token usage and cost reports for OpenCode. Every session and project, in the TUI or terminal.",
+        "homepage": "",
+        "language": "TypeScript",
+        "topics": [
+          "cli",
+          "cost-tracking",
+          "opencode",
+          "opencode-plugin",
+          "token-usage",
+          "tokensight",
+          "tui",
+          "typescript"
+        ],
+        "stars": 0,
+        "forks": 0,
+        "pushedAt": "2026-12-10T01:54:42Z",
+        "createdAt": "2026-12-09T11:27:55Z",
+        "url": "https://github.com/wert-coder/tokensight"
+      }
+    },
+    {
       "repo": "bgcut",
       "title": "bgcut",
       "short": "Free background removal, entirely on your device.",
@@ -193,7 +236,7 @@
       "statusTone": "build",
       "note": "v0.1.0",
       "layout": "standard",
-      "order": 5,
+      "order": 6,
       "year": "2026",
       "accent": "#c7f464",
       "image": "/media/bgcut.jpg",
@@ -239,7 +282,7 @@
       "statusTone": "proto",
       "note": "On-device",
       "layout": "banner",
-      "order": 6,
+      "order": 7,
       "year": "2026",
       "accent": "#9dffd8",
       "image": "/media/memorymirror-mirror.jpg",
@@ -285,7 +328,7 @@
       "statusTone": "repo",
       "note": "v0.3.0",
       "layout": "banner",
-      "order": 7,
+      "order": 8,
       "year": "2026",
       "accent": "#ff9f68",
       "image": "/media/touchpet.jpg",
@@ -310,7 +353,7 @@
         ],
         "stars": 0,
         "forks": 0,
-        "pushedAt": "2026-12-08T11:43:39Z",
+        "pushedAt": "2026-12-09T13:53:24Z",
         "createdAt": "2026-12-06T04:43:25Z",
         "url": "https://github.com/wert-coder/TouchPet"
       }
