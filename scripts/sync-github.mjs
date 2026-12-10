@@ -18,7 +18,6 @@ const apiUrl = new URL(`https://api.github.com/users/${config.githubUser}/repos`
 apiUrl.searchParams.set("per_page", "100");
 apiUrl.searchParams.set("sort", "pushed");
 apiUrl.searchParams.set("direction", "desc");
-apiUrl.searchParams.set("type", "public");
 
 const headers = {
   Accept: "application/vnd.github+json",

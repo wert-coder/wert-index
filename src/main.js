@@ -493,7 +493,7 @@ async function refreshFromGitHub() {
 
   try {
     const response = await fetch(
-      `https://api.github.com/users/${encodeURIComponent(snapshot.githubUser || "wert-coder")}/repos?per_page=100&sort=pushed&direction=desc&type=public`,
+      `https://api.github.com/users/${encodeURIComponent(snapshot.githubUser || "wert-coder")}/repos?per_page=100&sort=pushed&direction=desc`,
       {
         headers: {
           Accept: "application/vnd.github+json",
