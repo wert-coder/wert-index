@@ -65,6 +65,9 @@ function shorten(text, limit = 92) {
   const clean = String(text ?? "").replace(/\s+/g, " ").trim();
   if (clean.length <= limit) return clean;
 
+  const sentence = clean.match(/^.+?[.!?](?=\s|$)/)?.[0];
+  if (sentence && sentence.length >= 40 && sentence.length <= limit) return sentence;
+
   const cut = clean.slice(0, limit);
   const lastSpace = cut.lastIndexOf(" ");
   return `${cut.slice(0, lastSpace > 40 ? lastSpace : limit).replace(/[,.;:!?-]+$/, "")}…`;
