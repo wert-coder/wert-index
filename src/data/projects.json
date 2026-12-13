@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T04:48:47.342Z",
+  "generatedAt": "2026-12-13T05:15:44.494Z",
   "githubUser": "wert-coder",
   "siteName": "Wert Index",
   "siteUrl": "https://index.wert-coder.workers.dev",
@@ -48,7 +48,7 @@
         ],
         "stars": 0,
         "forks": 0,
-        "pushedAt": "2026-12-11T15:13:46Z",
+        "pushedAt": "2026-12-12T17:06:40Z",
         "createdAt": "2026-11-29T11:59:21Z",
         "url": "https://github.com/wert-coder/globehunt"
       }
@@ -89,7 +89,7 @@
         ],
         "stars": 0,
         "forks": 0,
-        "pushedAt": "2026-12-12T01:45:41Z",
+        "pushedAt": "2026-12-12T18:41:36Z",
         "createdAt": "2026-12-11T18:05:24Z",
         "url": "https://github.com/wert-coder/sodium"
       }
@@ -173,7 +173,7 @@
         ],
         "stars": 0,
         "forks": 0,
-        "pushedAt": "2026-12-11T03:05:33Z",
+        "pushedAt": "2026-12-12T07:48:23Z",
         "createdAt": "2026-11-29T11:57:28Z",
         "url": "https://github.com/wert-coder/transmute"
       }
@@ -203,7 +203,7 @@
       "remote": {
         "description": "Token usage and cost reports for OpenCode. Every session and project, in the TUI or terminal.",
         "homepage": "",
-        "language": "TypeScript",
+        "language": "JavaScript",
         "topics": [
           "cli",
           "cost-tracking",
@@ -216,7 +216,7 @@
         ],
         "stars": 0,
         "forks": 0,
-        "pushedAt": "2026-12-11T17:15:22Z",
+        "pushedAt": "2026-12-12T15:02:42Z",
         "createdAt": "2026-12-09T11:27:55Z",
         "url": "https://github.com/wert-coder/tokensight"
       }
@@ -262,7 +262,7 @@
         ],
         "stars": 0,
         "forks": 0,
-        "pushedAt": "2026-12-12T01:47:19Z",
+        "pushedAt": "2026-12-13T03:48:28Z",
         "createdAt": "2026-12-12T01:46:44Z",
         "url": "https://github.com/wert-coder/bgcut"
       }
@@ -298,7 +298,7 @@
       "remote": {
         "description": "A calm, privacy-first memory companion for the people you love.",
         "homepage": "https://memorymirror-app.pages.dev",
-        "language": "TypeScript",
+        "language": "JavaScript",
         "topics": [
           "cloudflare-pages",
           "face-recognition",
@@ -308,8 +308,8 @@
         ],
         "stars": 0,
         "forks": 0,
-        "pushedAt": "2026-12-11T17:42:11Z",
-        "createdAt": "2026-12-11T17:41:53Z",
+        "pushedAt": "2026-12-12T18:30:23Z",
+        "createdAt": "2026-12-12T17:58:20Z",
         "url": "https://github.com/wert-coder/memorymirror"
       }
     },
@@ -353,8 +353,8 @@
         ],
         "stars": 0,
         "forks": 0,
-        "pushedAt": "2026-12-12T01:42:56Z",
-        "createdAt": "2026-12-06T04:43:25Z",
+        "pushedAt": "2026-12-12T07:47:19Z",
+        "createdAt": "2026-12-12T07:47:06Z",
         "url": "https://github.com/wert-coder/TouchPet"
       }
     }
