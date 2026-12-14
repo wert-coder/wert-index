@@ -46,7 +46,14 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
-            echo "::notice::Auto-deploy is paused. Add CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID to repository secrets, or run npm run deploy locally."
+            echo "::warning::Auto-deploy is paused: the Cloudflare secrets are missing."
+            {
+              echo "### Auto-deploy paused"
+              echo
+              echo "This run did not publish anything. Add \`CLOUDFLARE_API_TOKEN\` and"
+              echo "\`CLOUDFLARE_ACCOUNT_ID\` to the repository secrets, or run"
+              echo "\`npm run deploy\` locally."
+            } >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
           npx wrangler deploy
