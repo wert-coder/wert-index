@@ -3,6 +3,12 @@ name: Deploy to Cloudflare
 on:
   push:
     branches: [main]
+  # The daily sync commits with GITHUB_TOKEN, and GitHub does not start
+  # workflows for those pushes. Run the deploy after the sync instead, so the
+  # published snapshot is never older than the repository.
+  workflow_run:
+    workflows: ["Sync public projects"]
+    types: [completed]
   workflow_dispatch:
 
 permissions:
@@ -14,10 +20,13 @@ concurrency:
 
 jobs:
   deploy:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
       - name: Check out the repository
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Set up Node
         uses: actions/setup-node@v4
