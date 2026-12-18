@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T03:56:49.238Z",
+  "generatedAt": "2026-12-18T04:00:29.535Z",
   "githubUser": "wert-coder",
   "siteName": "Wert Index",
   "siteUrl": "https://index.wert-coder.workers.dev",
@@ -89,7 +89,7 @@
         ],
         "stars": 0,
         "forks": 0,
-        "pushedAt": "2026-12-16T15:26:23Z",
+        "pushedAt": "2026-12-18T02:51:12Z",
         "createdAt": "2026-12-11T18:05:24Z",
         "url": "https://github.com/wert-coder/sodium"
       }
@@ -353,9 +353,54 @@
         ],
         "stars": 0,
         "forks": 0,
-        "pushedAt": "2026-12-12T07:47:19Z",
+        "pushedAt": "2026-12-17T04:02:21Z",
         "createdAt": "2026-12-12T07:47:06Z",
         "url": "https://github.com/wert-coder/TouchPet"
+      }
+    },
+    {
+      "repo": "Vitals",
+      "title": "Vitals",
+      "short": "Native macOS menu bar system monitor: live CPU, memory, temperature, network, and top…",
+      "blurb": "Native macOS menu bar system monitor: live CPU, memory, temperature, network, and top processes in a Liquid Glass popover.",
+      "category": "Tools",
+      "tags": [
+        "Apple Silicon",
+        "Liquid Glass",
+        "Macos"
+      ],
+      "status": "Public repo",
+      "statusTone": "repo",
+      "note": "Swift",
+      "layout": "list",
+      "order": 100,
+      "year": "2026",
+      "accent": "#9dffd8",
+      "image": null,
+      "imageAlt": "",
+      "liveUrl": null,
+      "sourceUrl": "https://github.com/wert-coder/Vitals",
+      "curated": false,
+      "remote": {
+        "description": "Native macOS menu bar system monitor: live CPU, memory, temperature, network, and top processes in a Liquid Glass popover.",
+        "homepage": "",
+        "language": "Swift",
+        "topics": [
+          "apple-silicon",
+          "liquid-glass",
+          "macos",
+          "macos-app",
+          "menu-bar",
+          "menubar",
+          "swift",
+          "swiftui",
+          "system-monitor"
+        ],
+        "stars": 0,
+        "forks": 0,
+        "pushedAt": "2026-12-17T20:38:14Z",
+        "createdAt": "2026-12-17T10:32:36Z",
+        "url": "https://github.com/wert-coder/Vitals"
       }
     }
   ]
