@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T03:56:09.213Z",
+  "generatedAt": "2026-12-20T03:56:11.233Z",
   "githubUser": "wert-coder",
   "siteName": "Wert Index",
   "siteUrl": "https://index.wert-coder.workers.dev",
@@ -89,7 +89,7 @@
         ],
         "stars": 0,
         "forks": 0,
-        "pushedAt": "2026-12-18T17:36:39Z",
+        "pushedAt": "2026-12-19T08:15:18Z",
         "createdAt": "2026-12-11T18:05:24Z",
         "url": "https://github.com/wert-coder/sodium"
       }
@@ -359,6 +359,39 @@
       }
     },
     {
+      "repo": "merry-christmas",
+      "title": "merry-christmas",
+      "short": "Animated ASCII Christmas tree + shareable wish cards, deployed on Cloudflare Workers",
+      "blurb": "Animated ASCII Christmas tree + shareable wish cards, deployed on Cloudflare Workers",
+      "category": "Experiments",
+      "tags": [
+        "HTML"
+      ],
+      "status": "Public repo",
+      "statusTone": "repo",
+      "note": "HTML",
+      "layout": "list",
+      "order": 100,
+      "year": "2026",
+      "accent": "#8ba6ff",
+      "image": null,
+      "imageAlt": "",
+      "liveUrl": "https://merry-christmas.wert-coder.workers.dev",
+      "sourceUrl": "https://github.com/wert-coder/merry-christmas",
+      "curated": false,
+      "remote": {
+        "description": "Animated ASCII Christmas tree + shareable wish cards, deployed on Cloudflare Workers",
+        "homepage": "https://merry-christmas.wert-coder.workers.dev",
+        "language": "HTML",
+        "topics": [],
+        "stars": 0,
+        "forks": 0,
+        "pushedAt": "2026-12-20T02:09:18Z",
+        "createdAt": "2026-12-19T17:10:15Z",
+        "url": "https://github.com/wert-coder/merry-christmas"
+      }
+    },
+    {
       "repo": "Vitals",
       "title": "Vitals",
       "short": "Native macOS menu bar system monitor: live CPU, memory, temperature, network, and top…",
@@ -373,7 +406,7 @@
       "statusTone": "repo",
       "note": "Swift",
       "layout": "list",
-      "order": 100,
+      "order": 101,
       "year": "2026",
       "accent": "#9dffd8",
       "image": null,
