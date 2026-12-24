@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T04:06:44.412Z",
+  "generatedAt": "2026-12-24T04:07:26.159Z",
   "githubUser": "wert-coder",
   "siteName": "Wert Index",
   "siteUrl": "https://index.wert-coder.workers.dev",
@@ -359,6 +359,49 @@
       }
     },
     {
+      "repo": "Qumo",
+      "title": "Qumo",
+      "short": "Qumo — ask questions about the page you're on, right from your Brave toolbar.",
+      "blurb": "Qumo — ask questions about the page you're on, right from your Brave toolbar. Runs locally on your device with WebGPU. No tracking, no telemetry, no accounts, no API keys.",
+      "category": "Experiments",
+      "tags": [
+        "Brave Extension",
+        "Chrome Extension",
+        "Llm"
+      ],
+      "status": "Public repo",
+      "statusTone": "repo",
+      "note": "JavaScript",
+      "layout": "list",
+      "order": 100,
+      "year": "2026",
+      "accent": "#ff8ea2",
+      "image": null,
+      "imageAlt": "",
+      "liveUrl": null,
+      "sourceUrl": "https://github.com/wert-coder/Qumo",
+      "curated": false,
+      "remote": {
+        "description": "Qumo — ask questions about the page you're on, right from your Brave toolbar. Runs locally on your device with WebGPU. No tracking, no telemetry, no accounts, no API keys.",
+        "homepage": "",
+        "language": "JavaScript",
+        "topics": [
+          "brave-extension",
+          "chrome-extension",
+          "llm",
+          "local-first",
+          "privacy",
+          "webgpu",
+          "webllm"
+        ],
+        "stars": 0,
+        "forks": 0,
+        "pushedAt": "2026-12-24T02:27:03Z",
+        "createdAt": "2026-12-22T04:13:51Z",
+        "url": "https://github.com/wert-coder/Qumo"
+      }
+    },
+    {
       "repo": "Vitals",
       "title": "Vitals",
       "short": "Native macOS menu bar system monitor: live CPU, memory, temperature, network, and top…",
@@ -373,7 +416,7 @@
       "statusTone": "repo",
       "note": "Swift",
       "layout": "list",
-      "order": 100,
+      "order": 101,
       "year": "2026",
       "accent": "#9dffd8",
       "image": null,
@@ -416,7 +459,7 @@
       "statusTone": "repo",
       "note": "HTML",
       "layout": "list",
-      "order": 101,
+      "order": 102,
       "year": "2026",
       "accent": "#8ba6ff",
       "image": null,
