@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T04:05:20.296Z",
+  "generatedAt": "2026-12-28T04:17:37.022Z",
   "githubUser": "wert-coder",
   "siteName": "Wert Index",
   "siteUrl": "https://index.wert-coder.workers.dev",
@@ -359,6 +359,49 @@
       }
     },
     {
+      "repo": "opencode-prompt-enhancer",
+      "title": "opencode-prompt-enhancer",
+      "short": "OpenCode 2.3.2 TUI plugin that rewrites prompts for review before sending or copying",
+      "blurb": "OpenCode 2.3.2 TUI plugin that rewrites prompts for review before sending or copying",
+      "category": "Experiments",
+      "tags": [
+        "Bun",
+        "Opencode",
+        "Opencode Plugin"
+      ],
+      "status": "Public repo",
+      "statusTone": "repo",
+      "note": "TypeScript",
+      "layout": "list",
+      "order": 100,
+      "year": "2026",
+      "accent": "#ffb45c",
+      "image": null,
+      "imageAlt": "",
+      "liveUrl": null,
+      "sourceUrl": "https://github.com/wert-coder/opencode-prompt-enhancer",
+      "curated": false,
+      "remote": {
+        "description": "OpenCode 2.3.2 TUI plugin that rewrites prompts for review before sending or copying",
+        "homepage": "",
+        "language": "TypeScript",
+        "topics": [
+          "bun",
+          "opencode",
+          "opencode-plugin",
+          "opencode-v2",
+          "prompt-engineering",
+          "tui",
+          "typescript"
+        ],
+        "stars": 0,
+        "forks": 0,
+        "pushedAt": "2026-12-28T03:54:33Z",
+        "createdAt": "2026-12-27T11:49:23Z",
+        "url": "https://github.com/wert-coder/opencode-prompt-enhancer"
+      }
+    },
+    {
       "repo": "horizon-drive",
       "title": "horizon-drive",
       "short": "Horizon Drive — open-world 3D driving game in the browser (Vite + TS + three.js)",
@@ -373,7 +416,7 @@
       "statusTone": "repo",
       "note": "TypeScript",
       "layout": "list",
-      "order": 100,
+      "order": 101,
       "year": "2026",
       "accent": "#8ba6ff",
       "image": null,
@@ -396,9 +439,54 @@
         ],
         "stars": 0,
         "forks": 0,
-        "pushedAt": "2026-12-27T02:47:01Z",
+        "pushedAt": "2026-12-28T03:00:04Z",
         "createdAt": "2026-12-16T15:30:00Z",
         "url": "https://github.com/wert-coder/horizon-drive"
+      }
+    },
+    {
+      "repo": "typegait",
+      "title": "typegait",
+      "short": "Private Chromium MV3 extension that types pasted text into one exact-locked field with…",
+      "blurb": "Private Chromium MV3 extension that types pasted text into one exact-locked field with realistic timing, pauses, typos, corrections, and Continue — up to 2,000 WPM.",
+      "category": "Experiments",
+      "tags": [
+        "Automation",
+        "Chrome Extension",
+        "Chromium"
+      ],
+      "status": "Public repo",
+      "statusTone": "repo",
+      "note": "TypeScript",
+      "layout": "list",
+      "order": 102,
+      "year": "2026",
+      "accent": "#ffb45c",
+      "image": null,
+      "imageAlt": "",
+      "liveUrl": null,
+      "sourceUrl": "https://github.com/wert-coder/typegait",
+      "curated": false,
+      "remote": {
+        "description": "Private Chromium MV3 extension that types pasted text into one exact-locked field with realistic timing, pauses, typos, corrections, and Continue — up to 2,000 WPM.",
+        "homepage": "",
+        "language": "TypeScript",
+        "topics": [
+          "automation",
+          "chrome-extension",
+          "chromium",
+          "manifest-v3",
+          "playwright",
+          "preact",
+          "privacy",
+          "side-panel",
+          "typescript"
+        ],
+        "stars": 0,
+        "forks": 0,
+        "pushedAt": "2026-12-27T10:03:40Z",
+        "createdAt": "2026-12-24T05:51:31Z",
+        "url": "https://github.com/wert-coder/typegait"
       }
     },
     {
@@ -416,7 +504,7 @@
       "statusTone": "repo",
       "note": "JavaScript",
       "layout": "list",
-      "order": 101,
+      "order": 103,
       "year": "2026",
       "accent": "#ff8ea2",
       "image": null,
@@ -459,7 +547,7 @@
       "statusTone": "repo",
       "note": "Swift",
       "layout": "list",
-      "order": 102,
+      "order": 104,
       "year": "2026",
       "accent": "#9dffd8",
       "image": null,
@@ -502,7 +590,7 @@
       "statusTone": "repo",
       "note": "HTML",
       "layout": "list",
-      "order": 103,
+      "order": 105,
       "year": "2026",
       "accent": "#8ba6ff",
       "image": null,
